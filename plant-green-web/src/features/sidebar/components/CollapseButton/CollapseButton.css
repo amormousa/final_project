@@ -14,6 +14,16 @@
   color: var(--toggle-foreground);
   cursor: pointer;
   transition: background 0.18s, transform 0.18s;
+  /* Expand invisible hit target to 40×40 without changing visual size */
+  touch-action: manipulation;
+}
+
+/* Invisible tap target expansion via pseudo-element */
+.pg-toggle::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
 }
 
 .pg-toggle:hover {

@@ -84,10 +84,14 @@
   text-align: start;
 }
 
-.pg-rail-popover-screen:hover,
+.pg-rail-popover-screen:hover {
+  background: var(--popover-item-hover);
+}
+
 .pg-rail-popover-screen:focus-visible {
   background: var(--popover-item-hover);
-  outline: none;
+  outline: 2px solid var(--focus-ring, #3f6212);
+  outline-offset: -2px;
 }
 
 .pg-rail-popover-screen svg {

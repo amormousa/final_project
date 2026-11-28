@@ -22,7 +22,6 @@ export function useRailPopover({ collapsed, asideRef }: RailPopoverOptions) {
   const firstMenuItemRef = useRef<HTMLButtonElement>(null)
   const popoverStyle: CSSProperties = {
     insetBlockStart: railPopover?.top ?? 0,
-    insetInlineEnd: 'calc(100% + 10px)',
   }
 
   const clearRailTimer = useCallback(() => {

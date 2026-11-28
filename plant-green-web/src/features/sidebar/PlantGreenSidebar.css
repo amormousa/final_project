@@ -158,9 +158,22 @@
     inset-block-start: 12px;
     inset-inline-start: 12px;
     height: calc(100dvh - 24px);
+    /* Slide transition for mobile open/close */
+    transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
+    transform: translateX(0);
+    visibility: visible;
   }
 
+  /* Collapsed on mobile = off-canvas (hidden) */
   .pg-side[data-collapsed='true'] {
-    z-index: 48;
+    transform: translateX(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 280ms;
+  }
+
+  /* RTL: slide from the other side */
+  [dir='rtl'] .pg-side[data-collapsed='true'] {
+    transform: translateX(100%);
   }
 }

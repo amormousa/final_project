@@ -1,25 +1,128 @@
 :root {
+  /* -------------------------------------------------------------------------
+   * Core Brand Palette & Legacy Primitives (preserved for existing consumers)
+   * ------------------------------------------------------------------------- */
   --color-olive: #2f3a1d;
   --color-lime: #cfff74;
   --color-gray: #8b9183;
   --color-background: #f3f4ef;
-  --font-sans: "IBM Plex Sans Arabic", "Inter", sans-serif;
-  --font-arabic: "IBM Plex Sans Arabic";
   --color-black: #000;
   --color-white: #fff;
+
+  /* -------------------------------------------------------------------------
+   * Typography Scale (Inter for Latin + IBM Plex Sans Arabic for RTL)
+   * ------------------------------------------------------------------------- */
+  --font-sans: "Inter", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
+
+  --text-xs: 0.6875rem;   /* 11px */
+  --text-sm: 0.75rem;     /* 12px */
+  --text-base: 0.875rem;  /* 14px */
+  --text-md: 0.9375rem;   /* 15px */
+  --text-lg: 1rem;        /* 16px */
+  --text-xl: 1.5rem;      /* 24px */
+  --text-kpi: 1.625rem;   /* 26px */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.15;
+  --leading-heading: 1.25;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --leading-arabic: 1.6;
+
+  /* -------------------------------------------------------------------------
+   * Spacing Scale (4px base)
+   * ------------------------------------------------------------------------- */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 20px;
   --space-6: 24px;
+  --space-7: 32px;
+
+  /* -------------------------------------------------------------------------
+   * Border Radii
+   * ------------------------------------------------------------------------- */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 14px;
-  --radius-panel: 28px;
+  --radius-panel: 24px;
+  --radius-pill: 9999px;
+
+  /* -------------------------------------------------------------------------
+   * Component Heights
+   * ------------------------------------------------------------------------- */
+  --control-height-sm: 36px;
+  --control-height-md: 40px;
+  --control-height-lg: 44px;
+  --header-height: 64px;
+
+  /* -------------------------------------------------------------------------
+   * Z-Index Layer Scale
+   * ------------------------------------------------------------------------- */
+  --z-base: 1;
+  --z-header: 40;
+  --z-backdrop: 49;
+  --z-sidebar: 50;
+  --z-dropdown: 60;
+  --z-popover: 80;
+  --z-modal: 1000;
+
+  /* -------------------------------------------------------------------------
+   * Light Theme Semantic Tokens (default)
+   * ------------------------------------------------------------------------- */
+  --surface-canvas: #f3f4ef;
+  --surface-card: #ffffff;
+  --surface-elevated: rgb(255 255 255 / 84%);
+  --surface-popover: rgb(255 255 255 / 96%);
+  --surface-subtle: #ecefe6;
+  --surface-control: rgb(255 255 255 / 58%);
+  --surface-hover: rgb(47 58 29 / 7%);
+
+  --text-primary: #1f2713;
+  --text-secondary: #5b634e;
+  --text-muted: var(--text-secondary);
+  --text-inverse: #ffffff;
+
+  --border-default: rgb(31 39 19 / 12%);
+  --border-strong: rgb(31 39 19 / 24%);
+
+  --brand-primary: #2f3a1d;
+  --brand-primary-text: #ffffff;
+  --brand-accent: #cfff74;
+  --brand-accent-text: #1f2713;
+
   --state-error: #b42318;
   --state-success: #3f6212;
   --state-warning: #b54708;
+
+  --status-success-fg: #2e5908;
+  --status-success-bg: #ecf7df;
+  --status-warning-fg: #9a3b06;
+  --status-warning-bg: #fef2e6;
+  --status-danger-fg: #b42318;
+  --status-danger-bg: #fdeceb;
+  --status-info-fg: #175cd3;
+  --status-info-bg: #eff4ff;
+
+  --focus-ring: #2f3a1d;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-glow: rgb(47 58 29 / 18%);
+
+  --shadow-card: 0 1px 3px rgb(31 39 19 / 6%), 0 4px 12px rgb(31 39 19 / 4%);
+  --shadow-popover: 0 12px 32px -4px rgb(18 25 12 / 16%);
+  --shadow-modal: 0 24px 64px rgb(0 0 0 / 42%);
+  --shadow-knob: 0 1px 3px rgb(0 0 0 / 25%);
+
+  /* -------------------------------------------------------------------------
+   * Header Compatibility Tokens (preserved for existing header components)
+   * ------------------------------------------------------------------------- */
   --color-header-surface-light: rgb(255 255 255 / 76%);
   --color-header-control-light: rgb(255 255 255 / 58%);
   --color-header-popover-light: rgb(255 255 255 / 96%);
@@ -41,4 +144,44 @@
   --color-header-on-danger: var(--color-white);
   --shadow-header-light: 0 12px 32px rgb(47 58 29 / 10%);
   --shadow-header-dark: 0 12px 32px rgb(0 0 0 / 28%);
+}
+
+/* ---------------------------------------------------------------------------
+ * Dark Theme Semantic Overrides (activated on .app-shell[data-dark='true']
+ * or any ancestor with [data-dark='true'])
+ * --------------------------------------------------------------------------- */
+[data-dark='true'] {
+  --surface-canvas: #141a0d;
+  --surface-card: #1e2614;
+  --surface-elevated: rgb(30 38 20 / 90%);
+  --surface-popover: rgb(35 43 23 / 96%);
+  --surface-subtle: #27311b;
+  --surface-control: rgb(255 255 255 / 7%);
+  --surface-hover: rgb(207 255 116 / 15%);
+
+  --text-primary: #f2f5e8;
+  --text-secondary: #b2bc9f;
+  --text-muted: var(--text-secondary);
+  --text-inverse: #1f2713;
+
+  --border-default: rgb(242 245 232 / 12%);
+  --border-strong: rgb(242 245 232 / 22%);
+
+  --brand-primary: #cfff74;
+  --brand-primary-text: #1f2713;
+
+  --status-success-fg: #a3e635;
+  --status-success-bg: rgb(163 230 53 / 14%);
+  --status-warning-fg: #fdb022;
+  --status-warning-bg: rgb(253 176 34 / 14%);
+  --status-danger-fg: #fda29b;
+  --status-danger-bg: rgb(253 162 155 / 14%);
+  --status-info-fg: #84caff;
+  --status-info-bg: rgb(132 202 255 / 14%);
+
+  --focus-ring: #cfff74;
+  --focus-glow: rgb(207 255 116 / 28%);
+
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 30%);
+  --shadow-popover: 0 16px 40px rgb(0 0 0 / 45%);
 }

@@ -21,8 +21,8 @@
 
 .app-dropdown-trigger:focus-visible,
 .app-dropdown-panel :focus-visible {
-  outline: 2px solid var(--color-olive);
-  outline-offset: 2px;
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring, var(--color-olive));
+  outline-offset: var(--focus-ring-offset, 2px);
 }
 
 .app-dropdown-trigger:disabled {

@@ -52,11 +52,23 @@
   background: var(--color-lime);
 }
 
+.app-shell[data-dark='true'] .academy-page__back:hover,
+.app-shell[data-dark='true'] .academy-page__back:focus-visible {
+  background: rgba(207 255 116 / 25%);
+  color: var(--color-lime);
+}
+
 .academy-page__back:focus-visible,
 .academy-page__search-wrap:focus-within,
 .academy-page__error button:focus-visible {
-  outline: 2px solid var(--color-olive);
+  outline: 2px solid var(--focus-ring, var(--color-olive));
   outline-offset: 2px;
+}
+
+.app-shell[data-dark='true'] .academy-page__back:focus-visible,
+.app-shell[data-dark='true'] .academy-page__search-wrap:focus-within,
+.app-shell[data-dark='true'] .academy-page__error button:focus-visible {
+  outline-color: var(--color-lime);
 }
 
 .academy-page__heading h1 {

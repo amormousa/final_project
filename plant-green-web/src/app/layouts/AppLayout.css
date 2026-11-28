@@ -1,9 +1,9 @@
 .app-shell {
   --app-shell-gradient-start: #e9fbc2;
   --app-shell-gradient-end: #d8eee3;
-  --app-shell-dark-base: #192010;
-  --app-shell-dark-lime: rgb(207 255 116 / 20%);
-  --app-shell-dark-green: rgb(120 200 160 / 14%);
+  --app-shell-dark-base: #141a0d;
+  --app-shell-dark-lime: rgb(207 255 116 / 16%);
+  --app-shell-dark-green: rgb(120 200 160 / 12%);
   display: flex;
   gap: 24px;
   min-height: 100vh;
@@ -11,8 +11,9 @@
   background:
     radial-gradient(55% 45% at 20% 18%, var(--app-shell-gradient-start) 0, transparent 70%),
     radial-gradient(45% 40% at 85% 85%, var(--app-shell-gradient-end) 0, transparent 70%),
-    var(--color-background);
-  transition: background 0.25s;
+    var(--surface-canvas);
+  color: var(--text-primary);
+  transition: background 0.25s, color 0.25s;
 }
 
 .app-shell[data-dark='true'] {

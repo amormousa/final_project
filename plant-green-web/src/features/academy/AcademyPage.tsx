@@ -119,7 +119,7 @@ export function AcademyPage() {
   }, [categories, videos])
 
   return (
-    <main className="academy-page" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className="academy-page" dir={isRtl ? 'rtl' : 'ltr'}>
       <header className="academy-page__header">
         <button
           className="academy-page__back"
@@ -200,7 +200,7 @@ export function AcademyPage() {
         </>
       )}
       {activeVideo && <VideoModal video={activeVideo} onClose={closeVideo} />}
-    </main>
+    </div>
   )
 }
 

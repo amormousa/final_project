@@ -19,7 +19,7 @@
   --header-switch-on: var(--color-olive);
   display: flex;
   position: relative;
-  z-index: 49;
+  z-index: 40;
   min-block-size: 64px;
   align-items: center;
   gap: var(--space-3);
@@ -44,6 +44,9 @@
   --header-hover: var(--color-header-hover-dark);
   --header-unread: var(--color-header-unread-dark);
   --header-link: var(--color-lime);
+  --header-success: var(--status-success-fg, #4ade80);
+  --header-warning: var(--status-warning-fg, #fdb022);
+  --header-danger: var(--status-danger-fg, #fda29b);
   --header-switch-track: rgb(255 255 255 / 22%);
   --header-switch-knob: var(--color-white);
   --header-switch-on: var(--color-olive);
@@ -65,8 +68,13 @@
 }
 
 .app-header__navigation:focus-visible {
-  outline: 2px solid var(--color-olive);
+  outline: 2px solid var(--focus-ring, var(--color-olive));
   outline-offset: 2px;
+}
+
+/* Dark mode: use lime for visibility on dark backgrounds */
+.app-header[data-dark="true"] .app-header__navigation:focus-visible {
+  outline-color: var(--color-lime);
 }
 
 .app-header__actions {

@@ -37,34 +37,31 @@ const MOCK_CATEGORIES: Category[] = [
 const MOCK_VIDEOS: Video[] = [
   {
     id: 1,
-    title: 'SIDEUP | Create Bulk Shipments',
-    description: 'YouTube Video',
-    video_url: 'https://youtube.com/watch?v=PLACEHOLDER1',
+    title: 'Plant Green — Smart Irrigation Basics',
+    description: 'Learn how to configure automated irrigation schedules and monitor soil moisture across your farm zones.',
+    video_url: 'https://youtube.com/watch?v=AAAAAAAAAAA',
     thumbnail: 'https://placehold.co/400x225',
-    // Guess: this shipment how-to is closest to a general Getting Started tutorial.
-    category_id: 2,
+    category_id: 3,
     level: 'Standard',
     is_hidden: false,
   },
   {
     id: 2,
-    title: 'SIDEUP | Create New Single Shipment',
-    description: 'YouTube Video',
-    video_url: 'https://youtube.com/watch?v=PLACEHOLDER2',
+    title: 'Plant Green — Setting Up Soil & Weather Sensors',
+    description: 'Step-by-step guide to connecting and calibrating your IoT sensors for real-time farm data.',
+    video_url: 'https://youtube.com/watch?v=BBBBBBBBBBB',
     thumbnail: 'https://placehold.co/400x225',
-    // Guess: this shipment how-to is closest to a general Getting Started tutorial.
-    category_id: 2,
+    category_id: 4,
     level: 'Standard',
     is_hidden: false,
   },
   {
     id: 3,
-    title: 'SIDEUP | Create reverse shipment',
-    description: 'YouTube Video',
-    video_url: 'https://youtube.com/watch?v=PLACEHOLDER3',
+    title: 'Plant Green — Understanding Weather Risk Alerts',
+    description: 'How to interpret heat stress, wind, and drought risk alerts and take timely protective action.',
+    video_url: 'https://youtube.com/watch?v=CCCCCCCCCCC',
     thumbnail: 'https://placehold.co/400x225',
-    // Guess: this shipment how-to is closest to a general Getting Started tutorial.
-    category_id: 2,
+    category_id: 5,
     level: 'Standard',
     is_hidden: false,
   },
@@ -73,11 +70,10 @@ const MOCK_VIDEOS: Video[] = [
 
     return {
       id,
-      title: `Placeholder Video ${id}`,
-      description: 'YouTube Video',
-      video_url: `https://youtube.com/watch?v=PLACEHOLDER${id}`,
+      title: `Plant Green — Sample Video ${id}`,
+      description: 'Sample educational content. Real video coming soon.',
+      video_url: `https://youtube.com/watch?v=SAMPLEID${String(id).padStart(3, '0')}`,
       thumbnail: 'https://placehold.co/400x225',
-      // Guess: placeholder titles provide no topic, so distribute across categories 3–7.
       category_id: [3, 4, 5, 6, 7][index % 5],
       level: 'Standard',
       is_hidden: false,

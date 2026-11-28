@@ -20,7 +20,7 @@
   margin: 0;
   font-size: 1.5rem;
   font-weight: 600;
-  color: var(--color-olive);
+  color: var(--text-primary, var(--color-olive));
 }
 
 .weather-page__badge {
@@ -66,7 +66,7 @@
 
 .weather-kpi__label {
   font-size: 0.75rem;
-  color: var(--color-gray);
+  color: var(--text-secondary, var(--color-gray));
   margin: 0;
 }
 
@@ -79,7 +79,7 @@
 
 .weather-kpi__sub {
   font-size: 0.7rem;
-  color: var(--color-gray);
+  color: var(--text-secondary, var(--color-gray));
   margin: 0;
 }
 
@@ -110,8 +110,9 @@
   font-size: 0.8rem;
   font-family: var(--font-sans);
   cursor: pointer;
-  color: var(--color-gray);
+  color: var(--text-secondary, var(--color-gray));
   transition: all 0.15s;
+  min-block-size: var(--control-height-md, 40px);
 }
 
 .weather-section__tab[data-active='true'] {
@@ -144,7 +145,7 @@
 
 .weather-forecast-card__time {
   font-size: 0.7rem;
-  color: var(--color-gray);
+  color: var(--text-secondary, var(--color-gray));
 }
 
 .weather-forecast-card__temp {
@@ -154,7 +155,7 @@
 
 .weather-forecast-card__detail {
   font-size: 0.7rem;
-  color: var(--color-gray);
+  color: var(--text-secondary, var(--color-gray));
 }
 
 /* ── Risk & Alert cards ── */
@@ -176,22 +177,11 @@
 
 .weather-risk-card[data-level='high'],
 .weather-risk-card[data-level='critical'] {
-  border-left: 3px solid var(--state-error);
-}
-
-[dir='rtl'] .weather-risk-card[data-level='high'],
-[dir='rtl'] .weather-risk-card[data-level='critical'] {
-  border-left: none;
-  border-right: 3px solid var(--state-error);
+  border-inline-start: 3px solid var(--state-error);
 }
 
 .weather-risk-card[data-level='moderate'] {
-  border-left: 3px solid var(--state-warning);
-}
-
-[dir='rtl'] .weather-risk-card[data-level='moderate'] {
-  border-left: none;
-  border-right: 3px solid var(--state-warning);
+  border-inline-start: 3px solid var(--state-warning);
 }
 
 .weather-risk-card__header {
@@ -220,28 +210,28 @@
 }
 
 .weather-risk-badge[data-level='low'] {
-  background: rgb(63 98 18 / 12%);
-  color: var(--state-success);
+  background: var(--status-success-bg, rgb(63 98 18 / 12%));
+  color: var(--status-success-fg, var(--state-success));
 }
 
 .weather-risk-badge[data-level='moderate'] {
-  background: rgb(181 71 8 / 12%);
-  color: var(--state-warning);
+  background: var(--status-warning-bg, rgb(181 71 8 / 12%));
+  color: var(--status-warning-fg, var(--state-warning));
 }
 
 .weather-risk-badge[data-level='high'] {
-  background: rgb(180 35 24 / 12%);
-  color: var(--state-error);
+  background: var(--status-danger-bg, rgb(180 35 24 / 12%));
+  color: var(--status-danger-fg, var(--state-error));
 }
 
 .weather-risk-badge[data-level='critical'] {
-  background: rgb(180 35 24 / 20%);
-  color: var(--state-error);
+  background: var(--status-danger-bg, rgb(180 35 24 / 20%));
+  color: var(--status-danger-fg, var(--state-error));
 }
 
 .weather-risk-card__detail {
   font-size: 0.8rem;
-  color: var(--color-gray);
+  color: var(--text-secondary, var(--color-gray));
   margin: 0;
 }
 
@@ -283,7 +273,7 @@
 
 .weather-alert-card__meta {
   font-size: 0.75rem;
-  color: var(--color-gray);
+  color: var(--text-secondary, var(--color-gray));
   margin: 0;
 }
 
@@ -303,6 +293,7 @@
   cursor: pointer;
   color: var(--color-olive);
   transition: all 0.15s;
+  min-block-size: var(--control-height-md, 40px);
 }
 
 .weather-alert-btn:hover {
@@ -343,7 +334,7 @@
   font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
-  color: var(--color-gray);
+  color: var(--text-secondary, var(--color-gray));
 }
 
 .weather-rec-card__text {
@@ -373,7 +364,7 @@
 .weather-empty {
   text-align: center;
   padding: var(--space-6);
-  color: var(--color-gray);
+  color: var(--text-secondary, var(--color-gray));
   font-size: 0.9rem;
 }
 
@@ -399,7 +390,7 @@
 
 /* ── Dark mode ── */
 [data-dark='true'] .weather-page__title {
-  color: var(--color-header-text-dark);
+  color: var(--text-primary, var(--color-header-text-dark));
 }
 
 [data-dark='true'] .weather-kpi,
@@ -407,8 +398,8 @@
 [data-dark='true'] .weather-risk-card,
 [data-dark='true'] .weather-alert-card,
 [data-dark='true'] .weather-rec-card {
-  background: var(--color-header-control-dark);
-  border-color: var(--color-header-border-dark);
+  background: var(--surface-card, var(--color-header-control-dark));
+  border-color: var(--border-default, var(--color-header-border-dark));
 }
 
 [data-dark='true'] .weather-kpi__value,
@@ -416,7 +407,7 @@
 [data-dark='true'] .weather-alert-card__type,
 [data-dark='true'] .weather-forecast-card__temp,
 [data-dark='true'] .weather-section__title {
-  color: var(--color-header-text-dark);
+  color: var(--text-primary, var(--color-header-text-dark));
 }
 
 [data-dark='true'] .weather-kpi__label,
@@ -426,12 +417,12 @@
 [data-dark='true'] .weather-risk-card__detail,
 [data-dark='true'] .weather-alert-card__meta,
 [data-dark='true'] .weather-rec-card__priority {
-  color: var(--color-header-muted-dark);
+  color: var(--text-secondary, var(--color-header-muted-dark));
 }
 
 [data-dark='true'] .weather-section__tab {
-  border-color: var(--color-header-border-dark);
-  color: var(--color-header-muted-dark);
+  border-color: var(--border-default, var(--color-header-border-dark));
+  color: var(--text-secondary, var(--color-header-muted-dark));
 }
 
 [data-dark='true'] .weather-section__tab[data-active='true'] {
@@ -441,14 +432,39 @@
 }
 
 [data-dark='true'] .weather-page__scenario-select {
-  background: var(--color-header-control-dark);
-  border-color: var(--color-header-border-dark);
-  color: var(--color-header-text-dark);
+  background: var(--surface-control, var(--color-header-control-dark));
+  border-color: var(--border-default, var(--color-header-border-dark));
+  color: var(--text-primary, var(--color-header-text-dark));
 }
 
 [data-dark='true'] .weather-alert-btn {
-  border-color: var(--color-header-border-dark);
-  color: var(--color-header-text-dark);
+  border-color: var(--border-default, var(--color-header-border-dark));
+  color: var(--text-primary, var(--color-header-text-dark));
+}
+
+/* Dark mode: risk badge tokens already handle dark via status-* tokens */
+[data-dark='true'] .weather-loading__spinner {
+  border-color: var(--border-default, var(--color-header-border-dark));
+  border-top-color: var(--color-lime);
+}
+
+[data-dark='true'] .weather-rec-card__text,
+[data-dark='true'] .weather-forecast-card {
+  color: var(--text-primary, var(--color-header-text-dark));
+}
+
+[data-dark='true'] .weather-page__badge {
+  color: var(--color-lime);
+  background: rgb(207 255 116 / 15%);
+  border-color: rgb(207 255 116 / 25%);
+}
+
+/* ── Focus-visible on interactive weather elements ── */
+.weather-section__tab:focus-visible,
+.weather-alert-btn:focus-visible,
+.weather-page__scenario-select:focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring, var(--color-olive));
+  outline-offset: var(--focus-ring-offset, 2px);
 }
 
 /* ── Responsive ── */
