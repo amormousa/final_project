@@ -8,6 +8,7 @@ const AdminLayout = lazy(() => import('../app/layouts/AdminLayout'))
 const RoutePlaceholder = lazy(() => import('../components/layout/RoutePlaceholder'))
 const NotFound = lazy(() => import('../components/feedback/NotFound'))
 const AcademyPage = lazy(() => import('../features/academy/AcademyPage'))
+const WeatherPage = lazy(() => import('../features/weather/components/WeatherPage'))
 
 export function AppRoutes() {
   return (
@@ -28,7 +29,7 @@ export function AppRoutes() {
           <Route path="farms/details" element={<RoutePlaceholder />} />
           <Route path="farms/zones" element={<RoutePlaceholder />} />
           <Route path="soil" element={<RoutePlaceholder />} />
-          <Route path="weather" element={<RoutePlaceholder />} />
+          <Route path="weather" element={<WeatherPage />} />
           <Route path="devices" element={<RoutePlaceholder />} />
           <Route path="canopy" element={<RoutePlaceholder />} />
           <Route path="ai" element={<RoutePlaceholder />} />
