@@ -138,12 +138,15 @@
   color: var(--color-white);
   font-size: 0.9rem;
   font-weight: 600;
-  font: inherit;
+  font-family: inherit;
   cursor: pointer;
   transition: opacity 150ms ease-out;
 }
 .academy-video-card__watch:hover { opacity: 0.88; }
-.academy-video-card__watch:focus-visible { outline: 2px solid var(--color-olive); outline-offset: 3px; }
+.academy-video-card__watch:focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring, var(--color-olive));
+  outline-offset: 3px;
+}
 
 .app-shell[data-dark='true'] .academy-video-card {
   border-color: var(--color-header-border-dark);

@@ -1,11 +1,13 @@
-[dir='rtl'] {
+[dir='rtl'],
+[dir='rtl'] body {
   direction: rtl;
   text-align: start;
   font-family: var(--font-arabic);
   line-height: var(--leading-arabic);
 }
 
-[dir='ltr'] {
+[dir='ltr'],
+[dir='ltr'] body {
   direction: ltr;
   text-align: start;
   font-family: var(--font-sans);

@@ -40,6 +40,7 @@
 }
 
 .pg-search-clear {
+  position: relative;
   display: grid;
   width: 28px;
   height: 28px;
@@ -50,6 +51,14 @@
   background: transparent;
   color: var(--muted);
   cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pg-search-clear::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
 }
 
 .pg-search-clear:hover {

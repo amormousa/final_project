@@ -4,7 +4,7 @@
   gap: var(--space-5);
   padding: var(--space-4);
   max-width: 1280px;
-  font-family: var(--font-sans);
+  font-family: inherit;
 }
 
 /* ── Page header ── */
@@ -42,7 +42,7 @@
   border: 1px solid var(--color-header-border-light);
   background: var(--color-white);
   font-size: 0.8rem;
-  font-family: var(--font-sans);
+  font-family: inherit;
   color: var(--color-olive);
   cursor: pointer;
 }
@@ -71,8 +71,10 @@
 }
 
 .weather-kpi__value {
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-size: var(--text-kpi, 1.625rem);
+  font-weight: var(--weight-semibold, 600);
+  line-height: var(--leading-tight, 1.15);
+  font-variant-numeric: tabular-nums;
   color: var(--color-olive);
   margin: 0;
 }
@@ -108,7 +110,7 @@
   border: 1px solid var(--color-header-border-light);
   background: transparent;
   font-size: 0.8rem;
-  font-family: var(--font-sans);
+  font-family: inherit;
   cursor: pointer;
   color: var(--text-secondary, var(--color-gray));
   transition: all 0.15s;
@@ -289,7 +291,7 @@
   border: 1px solid var(--color-header-border-light);
   background: transparent;
   font-size: 0.75rem;
-  font-family: var(--font-sans);
+  font-family: inherit;
   cursor: pointer;
   color: var(--color-olive);
   transition: all 0.15s;

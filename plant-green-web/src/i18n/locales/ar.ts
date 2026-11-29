@@ -7,6 +7,7 @@ export default {
     offline: 'لا يوجد اتصال بالإنترنت',
     permissionRestricted: 'ليس لديك صلاحية الوصول',
     notFound: 'الصفحة غير موجودة',
+    skipToContent: 'تخطي إلى المحتوى الرئيسي',
   },
   sidebar: {
     brand: 'بلانت جرين',
