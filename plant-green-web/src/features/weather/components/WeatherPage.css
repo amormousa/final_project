@@ -459,6 +459,21 @@
   border-color: rgb(207 255 116 / 25%);
 }
 
+[data-dark='true'] .weather-rec-action-tag {
+  color: var(--color-lime);
+  background: rgb(207 255 116 / 14%);
+  border-color: rgb(207 255 116 / 28%);
+}
+
+[data-dark='true'] .weather-risk-card[data-level='high'],
+[data-dark='true'] .weather-risk-card[data-level='critical'] {
+  border-inline-start: 3px solid var(--status-danger-fg, var(--state-error));
+}
+
+[data-dark='true'] .weather-risk-card[data-level='moderate'] {
+  border-inline-start: 3px solid var(--status-warning-fg, var(--state-warning));
+}
+
 /* ── Focus-visible on interactive weather elements ── */
 .weather-section__tab:focus-visible,
 .weather-alert-btn:focus-visible,
