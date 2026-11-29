@@ -37,36 +37,46 @@ const MOCK_CATEGORIES: Category[] = [
 const MOCK_VIDEOS: Video[] = [
   {
     id: 1,
+    title: 'Plant Green — Getting Started with Your Smart Farm',
+    description: 'Overview of your Plant Green workspace, farm zones, and daily monitoring workflow.',
+    video_url: 'https://youtube.com/watch?v=AAAAAAAAAAA',
+    thumbnail: 'https://placehold.co/400x225',
+    category_id: 2,
+    level: 'Standard',
+    is_hidden: false,
+  },
+  {
+    id: 2,
     title: 'Plant Green — Smart Irrigation Basics',
     description: 'Learn how to configure automated irrigation schedules and monitor soil moisture across your farm zones.',
-    video_url: 'https://youtube.com/watch?v=AAAAAAAAAAA',
+    video_url: 'https://youtube.com/watch?v=BBBBBBBBBBB',
     thumbnail: 'https://placehold.co/400x225',
     category_id: 3,
     level: 'Standard',
     is_hidden: false,
   },
   {
-    id: 2,
+    id: 3,
     title: 'Plant Green — Setting Up Soil & Weather Sensors',
     description: 'Step-by-step guide to connecting and calibrating your IoT sensors for real-time farm data.',
-    video_url: 'https://youtube.com/watch?v=BBBBBBBBBBB',
+    video_url: 'https://youtube.com/watch?v=CCCCCCCCCCC',
     thumbnail: 'https://placehold.co/400x225',
     category_id: 4,
     level: 'Standard',
     is_hidden: false,
   },
   {
-    id: 3,
+    id: 4,
     title: 'Plant Green — Understanding Weather Risk Alerts',
     description: 'How to interpret heat stress, wind, and drought risk alerts and take timely protective action.',
-    video_url: 'https://youtube.com/watch?v=CCCCCCCCCCC',
+    video_url: 'https://youtube.com/watch?v=DDDDDDDDDDD',
     thumbnail: 'https://placehold.co/400x225',
     category_id: 5,
     level: 'Standard',
     is_hidden: false,
   },
-  ...Array.from({ length: 16 }, (_, index): Video => {
-    const id = index + 4
+  ...Array.from({ length: 15 }, (_, index): Video => {
+    const id = index + 5
 
     return {
       id,
@@ -74,7 +84,7 @@ const MOCK_VIDEOS: Video[] = [
       description: 'Sample educational content. Real video coming soon.',
       video_url: `https://youtube.com/watch?v=SAMPLEID${String(id).padStart(3, '0')}`,
       thumbnail: 'https://placehold.co/400x225',
-      category_id: [3, 4, 5, 6, 7][index % 5],
+      category_id: [2, 3, 4, 5, 6, 7][index % 6],
       level: 'Standard',
       is_hidden: false,
     }
