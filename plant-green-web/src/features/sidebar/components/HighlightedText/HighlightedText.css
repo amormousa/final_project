@@ -1,0 +1,11 @@
+.pg-label mark {
+  unicode-bidi: isolate;
+  padding-inline: 2px;
+  border-radius: 3px;
+  background: rgb(207 255 116 / 45%);
+  color: inherit;
+}
+
+.pg-side[data-dark='true'] .pg-label mark {
+  background: rgb(207 255 116 / 26%);
+}
