@@ -2,13 +2,13 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 
 const AuthLayout = lazy(() => import('../app/layouts/AuthLayout'))
-// const AppLayout = lazy(() => import('../app/layouts/AppLayout'))
+const AppLayout = lazy(() => import('../app/layouts/AppLayout'))
 const SupplierLayout = lazy(() => import('../app/layouts/SupplierLayout'))
 const AdminLayout = lazy(() => import('../app/layouts/AdminLayout'))
 const RoutePlaceholder = lazy(() => import('../components/layout/RoutePlaceholder'))
 const NotFound = lazy(() => import('../components/feedback/NotFound'))
-// const AcademyPage = lazy(() => import('../features/academy/AcademyPage'))
-// const WeatherPage = lazy(() => import('../features/weather/components/WeatherPage'))
+const AcademyPage = lazy(() => import('../features/academy/AcademyPage'))
+const WeatherPage = lazy(() => import('../features/weather/components/WeatherPage'))
 const DashboardPreview = lazy(() => import('../features/dashboard/pages/DashboardPreview'))
 
 export function AppRoutes() {
@@ -24,9 +24,8 @@ export function AppRoutes() {
           <Route index element={<RoutePlaceholder />} />
         </Route>
         {/* Temporary public dashboard preview for deployment review. */}
-        <Route path="/app" element={<DashboardPreview />} />
-        {/* Original authenticated app routes retained for restoring after review:
-        <Route path="/app" element={<AppLayout />}>
+        <Route path="/dashboard-preview" element={<DashboardPreview />} />
+                <Route path="/app" element={<AppLayout />}>
           <Route index element={<Navigate to="/app/dashboard" replace />} />
           <Route path="dashboard" element={<RoutePlaceholder />} />
           <Route path="farms" element={<RoutePlaceholder />} />
@@ -53,7 +52,6 @@ export function AppRoutes() {
           <Route path="support" element={<RoutePlaceholder />} />
           <Route path="*" element={<NotFound />} />
         </Route>
-        */}
         <Route path="/supplier" element={<SupplierLayout />}>
           <Route index element={<Navigate to="/welcome" replace />} />
           <Route path="*" element={<RoutePlaceholder />} />
