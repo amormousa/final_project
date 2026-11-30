@@ -1,8 +1,11 @@
 {
+  "installCommand": "npm ci --prefix plant-green-web",
+  "buildCommand": "npm --prefix plant-green-web run build",
+  "outputDirectory": "plant-green-web/dist",
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/plant-green-web/index.html"
+      "destination": "/index.html"
     }
   ]
 }
