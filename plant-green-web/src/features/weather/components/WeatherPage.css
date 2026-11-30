@@ -2,9 +2,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  padding: var(--space-4);
+  width: 100%;
   max-width: 1280px;
-  font-family: var(--font-sans);
+  margin-inline: auto;
+  padding-block: var(--space-4);
+  padding-inline: 0;
+  font-family: inherit;
 }
 
 /* ── Page header ── */
@@ -37,13 +40,14 @@
 }
 
 .weather-page__scenario-select {
-  padding: 4px 10px;
+  min-block-size: var(--control-height-md, 40px);
+  padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-sm);
-  border: 1px solid var(--color-header-border-light);
-  background: var(--color-white);
+  border: 1px solid var(--border-default, var(--color-header-border-light));
+  background: var(--surface-card, var(--color-white));
   font-size: 0.8rem;
-  font-family: var(--font-sans);
-  color: var(--color-olive);
+  font-family: inherit;
+  color: var(--text-primary, var(--color-olive));
   cursor: pointer;
 }
 
@@ -71,8 +75,10 @@
 }
 
 .weather-kpi__value {
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-size: var(--text-kpi, 1.625rem);
+  font-weight: var(--weight-semibold, 600);
+  line-height: var(--leading-tight, 1.15);
+  font-variant-numeric: tabular-nums;
   color: var(--color-olive);
   margin: 0;
 }
@@ -108,7 +114,7 @@
   border: 1px solid var(--color-header-border-light);
   background: transparent;
   font-size: 0.8rem;
-  font-family: var(--font-sans);
+  font-family: inherit;
   cursor: pointer;
   color: var(--text-secondary, var(--color-gray));
   transition: all 0.15s;
@@ -289,7 +295,7 @@
   border: 1px solid var(--color-header-border-light);
   background: transparent;
   font-size: 0.75rem;
-  font-family: var(--font-sans);
+  font-family: inherit;
   cursor: pointer;
   color: var(--color-olive);
   transition: all 0.15s;
@@ -435,6 +441,12 @@
   background: var(--surface-control, var(--color-header-control-dark));
   border-color: var(--border-default, var(--color-header-border-dark));
   color: var(--text-primary, var(--color-header-text-dark));
+  color-scheme: dark;
+}
+
+[data-dark='true'] .weather-page__scenario-select option {
+  background: var(--surface-card);
+  color: var(--text-primary);
 }
 
 [data-dark='true'] .weather-alert-btn {

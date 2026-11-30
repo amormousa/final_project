@@ -102,3 +102,19 @@
     margin-inline-start: auto;
   }
 }
+
+@media (max-width: 420px) {
+  .app-header {
+    gap: var(--space-1);
+    padding-inline: var(--space-2);
+  }
+
+  .app-header .farm-selector__trigger {
+    max-inline-size: min(8.25rem, 26vw);
+    padding-inline: var(--space-2);
+  }
+
+  .app-header__actions {
+    gap: var(--space-1);
+  }
+}

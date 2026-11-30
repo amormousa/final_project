@@ -7,6 +7,7 @@ export default {
     offline: 'You are offline',
     permissionRestricted: 'Permission restricted',
     notFound: 'Page not found',
+    skipToContent: 'Skip to main content',
   },
   sidebar: {
     brand: 'Plant Green',

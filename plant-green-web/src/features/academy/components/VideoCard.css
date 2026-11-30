@@ -1,16 +1,17 @@
 .academy-video-card {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid rgb(47 58 29 / 10%);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
-  background: var(--color-white);
-  box-shadow: 0 5px 18px rgb(47 58 29 / 5%);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
   animation: academy-enter 160ms ease-out backwards;
   transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out;
 }
 .academy-video-card:hover {
   transform: translateY(-4px);
-  border-color: rgb(47 58 29 / 24%);
+  border-color: var(--border-strong);
   box-shadow: 0 14px 30px rgb(47 58 29 / 13%);
 }
 
@@ -115,7 +116,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
-.academy-video-card__description { margin: 5px 0 14px; color: #68705b; font-size: 0.875rem; }
+.academy-video-card__description { margin: 5px 0 14px; color: var(--text-secondary); font-size: 0.875rem; }
 .academy-video-card__meta { display: flex; align-items: center; margin-block-end: 14px; }
 .academy-video-card__level {
   padding: 5px 9px;
@@ -134,22 +135,22 @@
   padding: 0 14px;
   border: 0;
   border-radius: var(--radius-sm);
-  background: var(--color-olive);
-  color: var(--color-white);
+  background: var(--brand-primary);
+  color: var(--brand-primary-text);
   font-size: 0.9rem;
   font-weight: 600;
-  font: inherit;
+  font-family: inherit;
   cursor: pointer;
   transition: opacity 150ms ease-out;
 }
 .academy-video-card__watch:hover { opacity: 0.88; }
-.academy-video-card__watch:focus-visible { outline: 2px solid var(--color-olive); outline-offset: 3px; }
+.academy-video-card__watch:focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring, var(--color-olive));
+  outline-offset: 3px;
+}
 
 .app-shell[data-dark='true'] .academy-video-card {
-  border-color: var(--color-header-border-dark);
-  background: var(--color-header-surface-dark);
-  color: var(--color-header-text-dark);
-  box-shadow: 0 5px 18px rgb(0 0 0 / 20%);
+  box-shadow: var(--shadow-card);
 }
 .app-shell[data-dark='true'] .academy-video-card:hover {
   border-color: rgb(207 255 116 / 34%);
