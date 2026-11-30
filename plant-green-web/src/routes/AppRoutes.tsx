@@ -64,7 +64,7 @@ export function AppRoutes() {
           <Route path="support" element={<RoutePlaceholder />} />
           <Route path="*" element={<RoutePlaceholder />} />
         </Route>
-        <Route path="/" element={<Navigate to="/app" replace />} />
+        <Route path="/" element={<Navigate to="/app/dashboard" replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
