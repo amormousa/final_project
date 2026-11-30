@@ -12,7 +12,8 @@ export function PrivateRoute({
 }: PrivateRouteProps) {
   const { isAuthenticated } = useAuth()
 
-  const canAccess = isAuthenticated || (allowDevelopmentPreview && import.meta.env.DEV)
+  // const canAccess = isAuthenticated || (allowDevelopmentPreview && import.meta.env.DEV)
+  const canAccess = isAuthenticated || allowDevelopmentPreview
 
   return canAccess ? children : <Navigate to="/auth" replace />
 }
