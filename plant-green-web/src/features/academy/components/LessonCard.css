@@ -1,0 +1,281 @@
+.lesson-card {
+  position: relative;
+  border-radius: var(--radius-lg, 14px);
+  background: var(--surface-card, #ffffff);
+  border: 2px solid transparent;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.lesson-card:hover,
+.lesson-card:focus-within {
+  transform: scale(1.02);
+  border-color: var(--brand-accent, #cfff74);
+  box-shadow: var(--shadow-popover);
+}
+
+.lesson-card__trigger {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.lesson-card__trigger:focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* ── Media / Thumbnail ── */
+.lesson-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-subtle, #ecefe6);
+}
+
+.lesson-card__thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 220ms ease-out, transform 220ms ease-out;
+}
+
+.lesson-card[data-status='locked'] .lesson-card__thumbnail {
+  filter: grayscale(0.45) brightness(0.62);
+}
+
+/* Hover dark overlay */
+.lesson-card__hover-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(18 25 12 / 28%) 0%, rgb(18 25 12 / 86%) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease-out;
+}
+
+.lesson-card:hover .lesson-card__hover-scrim,
+.lesson-card:focus-within .lesson-card__hover-scrim {
+  opacity: 1;
+}
+
+/* ── Status Badge (top-start) ── */
+.lesson-card__badge {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: var(--space-3, 12px);
+  inset-inline-start: var(--space-3, 12px);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1, 4px);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill, 9999px);
+  font-size: var(--text-sm, 0.75rem);
+  font-weight: var(--weight-semibold, 600);
+  line-height: 1.2;
+}
+
+.lesson-card__badge[data-status='new'] {
+  background: var(--status-info-bg);
+  color: var(--status-info-fg);
+}
+
+.lesson-card__badge[data-status='in-progress'] {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-fg);
+}
+
+.lesson-card__badge[data-status='completed'] {
+  background: var(--status-success-bg);
+  color: var(--status-success-fg);
+}
+
+.lesson-card__badge[data-status='locked'] {
+  background: rgb(18 25 12 / 72%);
+  color: var(--text-inverse, #ffffff);
+}
+
+/* ── Progress Bar (bottom of thumbnail when in-progress) ── */
+.lesson-card__progress-track {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: 0;
+  inset-inline: 0;
+  height: 4px;
+  background: rgb(0 0 0 / 35%);
+}
+
+.lesson-card__progress-fill {
+  height: 100%;
+  background: var(--brand-accent, #cfff74);
+  transition: inline-size 200ms ease-out;
+}
+
+/* ── Floating Circular Play Button (straddles thumbnail/body seam) ── */
+.lesson-card__play {
+  position: absolute;
+  z-index: 3;
+  inset-block-end: -22px;
+  inset-inline-end: var(--space-4, 16px);
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding-inline-start: 2px;
+  border-radius: 50%;
+  background: var(--color-white, #ffffff);
+  color: var(--state-success, #3f6212);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 18%);
+  transition:
+    inset-block-end 220ms ease-out,
+    inset-inline-end 220ms ease-out,
+    transform 220ms ease-out,
+    width 220ms ease-out,
+    height 220ms ease-out;
+}
+
+.lesson-card:hover .lesson-card__play,
+.lesson-card:focus-within .lesson-card__play {
+  inset-block-end: 56%;
+  inset-inline-end: 50%;
+  width: 64px;
+  height: 64px;
+  transform: translate(50%, 50%);
+}
+
+[dir='rtl'] .lesson-card:hover .lesson-card__play,
+[dir='rtl'] .lesson-card:focus-within .lesson-card__play,
+.lesson-card[dir='rtl']:hover .lesson-card__play,
+.lesson-card[dir='rtl']:focus-within .lesson-card__play {
+  transform: translate(-50%, 50%);
+}
+
+/* ── Locked Center Icon ── */
+.lesson-card__lock-center {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(18 25 12 / 72%);
+  color: var(--color-white, #ffffff);
+  transform: translate(-50%, -50%);
+  opacity: 0.85;
+  transition: opacity 200ms ease-out;
+}
+
+.lesson-card[dir='rtl'] .lesson-card__lock-center {
+  transform: translate(50%, -50%);
+}
+
+.lesson-card:hover .lesson-card__lock-center,
+.lesson-card:focus-within .lesson-card__lock-center {
+  inset-block-start: 42%;
+  opacity: 1;
+}
+
+/* ── Default Card Body ── */
+.lesson-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-4, 16px) var(--space-4, 16px) var(--space-5, 20px);
+  background: var(--surface-card, #ffffff);
+  transition: opacity 180ms ease-out;
+}
+
+.lesson-card__title {
+  margin: 0;
+  color: var(--text-primary, #1f2713);
+  font-size: var(--text-lg, 1rem);
+  font-weight: var(--weight-bold, 700);
+  line-height: var(--leading-snug, 1.35);
+}
+
+.lesson-card__instructor {
+  margin: 0;
+  color: var(--text-secondary, #5b634e);
+  font-size: var(--text-base, 0.875rem);
+  font-weight: var(--weight-regular, 400);
+}
+
+.lesson-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  color: var(--text-primary, #1f2713);
+  font-size: var(--text-sm, 0.75rem);
+  font-weight: var(--weight-semibold, 600);
+}
+
+/* ── Hover State: Full-bleed image + white centered text overlay ── */
+.lesson-card:hover .lesson-card__media,
+.lesson-card:focus-within .lesson-card__media {
+  position: static;
+  flex: 1 1 auto;
+  aspect-ratio: auto;
+  min-height: 270px;
+}
+
+.lesson-card:hover .lesson-card__thumbnail,
+.lesson-card:focus-within .lesson-card__thumbnail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.04);
+}
+
+.lesson-card:hover .lesson-card__body,
+.lesson-card:focus-within .lesson-card__body {
+  position: relative;
+  z-index: 3;
+  margin-block-start: auto;
+  align-items: center;
+  text-align: center;
+  background: transparent;
+}
+
+.lesson-card:hover .lesson-card__title,
+.lesson-card:focus-within .lesson-card__title,
+.lesson-card:hover .lesson-card__instructor,
+.lesson-card:focus-within .lesson-card__instructor,
+.lesson-card:hover .lesson-card__meta,
+.lesson-card:focus-within .lesson-card__meta {
+  color: var(--color-white, #ffffff);
+  text-shadow: 0 1px 4px rgb(0 0 0 / 55%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-card,
+  .lesson-card__thumbnail,
+  .lesson-card__hover-scrim,
+  .lesson-card__play,
+  .lesson-card__body,
+  .lesson-card__progress-fill {
+    transition: none;
+  }
+
+  .lesson-card:hover,
+  .lesson-card:focus-within,
+  .lesson-card:hover .lesson-card__thumbnail,
+  .lesson-card:focus-within .lesson-card__thumbnail {
+    transform: none;
+  }
+}

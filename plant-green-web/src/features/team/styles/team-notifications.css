@@ -1,0 +1,35 @@
+
+
+.team-notice {
+  position: fixed;
+  z-index: var(--z-modal);
+  inset-block-end: 20px;
+  inset-inline-end: 20px;
+  display: flex;
+  max-width: min(440px, calc(100vw - 32px));
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-popover);
+  color: var(--text-primary);
+}
+
+.team-notice > svg {
+  color: var(--brand-primary);
+}
+
+.team-notice--error > svg {
+  color: var(--state-error);
+}
+
+.team-notice--error {
+  border-color: var(--state-error);
+}
+
+.team-notice > button {
+  margin-inline-start: auto;
+  flex: 0 0 auto;
+}
