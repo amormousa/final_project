@@ -1,0 +1,117 @@
+import type { Lesson, LessonCategoryOption } from './academy.types'
+
+export const LESSON_CATEGORY_OPTIONS: LessonCategoryOption[] = [
+  { id: 'all', labelEn: 'All', labelAr: 'الكل' },
+  { id: 'irrigation', labelEn: 'Irrigation', labelAr: 'الري' },
+  { id: 'pest-control', labelEn: 'Pest Control', labelAr: 'مكافحة الآفات' },
+  { id: 'equipment', labelEn: 'Equipment', labelAr: 'المعدات' },
+  { id: 'business', labelEn: 'Business', labelAr: 'الأعمال' },
+]
+
+export const MOCK_LESSONS: Lesson[] = [
+  {
+    id: 'lesson-01',
+    title: 'Precision Drip Irrigation Scheduling',
+    titleAr: 'جدولة الري بالتنقيط الدقيق',
+    instructor: 'Dr. Tariq Al-Mansoor',
+    instructorAr: 'د. طارق المنصور',
+    thumbnailUrl: 'https://placehold.co/640x360/2f3a1d/cfff74?text=Drip+Irrigation',
+    durationMinutes: 14,
+    category: 'irrigation',
+    status: 'in-progress',
+    progressPercent: 65,
+    enrolledCount: 1240,
+  },
+  {
+    id: 'lesson-02',
+    title: 'Early Detection of Greenhouse Aphids',
+    titleAr: 'الاكتشاف المبكر لحشرة المن في البيوت المحمية',
+    instructor: 'Eng. Layla Hassan',
+    instructorAr: 'م. ليلى حسن',
+    thumbnailUrl: 'https://placehold.co/640x360/1f2713/f2f5e8?text=Pest+Control',
+    durationMinutes: 18,
+    category: 'pest-control',
+    status: 'new',
+    enrolledCount: 890,
+  },
+  {
+    id: 'lesson-03',
+    title: 'Calibrating Soil Moisture & EC Sensors',
+    titleAr: 'معايرة مستشعرات رطوبة وملوحة التربة',
+    instructor: 'Omar Al-Zahrani',
+    instructorAr: 'عمر الزهراني',
+    thumbnailUrl: 'https://placehold.co/640x360/27311b/cfff74?text=Soil+Sensors',
+    durationMinutes: 12,
+    category: 'equipment',
+    status: 'completed',
+    enrolledCount: 2150,
+  },
+  {
+    id: 'lesson-04',
+    title: 'Seasonal Crop Margin & Cost Forecasting',
+    titleAr: 'تقدير هوامش الربح وتكاليف المحاصيل الموسمية',
+    instructor: 'Nadia Al-Khatib',
+    instructorAr: 'نادية الخطيب',
+    thumbnailUrl: 'https://placehold.co/640x360/1c2411/b2bc9f?text=Farm+Business',
+    durationMinutes: 22,
+    category: 'business',
+    status: 'locked',
+    enrolledCount: 640,
+  },
+  {
+    id: 'lesson-05',
+    title: 'Reducing Evaporation Losses in Arid Zones',
+    titleAr: 'تقليل فقد التبخر في المناطق الجافة',
+    instructor: 'Dr. Tariq Al-Mansoor',
+    instructorAr: 'د. طارق المنصور',
+    thumbnailUrl: 'https://placehold.co/640x360/2f3a1d/ffffff?text=Water+Efficiency',
+    durationMinutes: 16,
+    category: 'irrigation',
+    status: 'new',
+    enrolledCount: 1030,
+  },
+  {
+    id: 'lesson-06',
+    title: 'Automated Pump Pressure & Valve Diagnostics',
+    titleAr: 'تشخيص ضغط المضخات والصمامات الآلية',
+    instructor: 'Omar Al-Zahrani',
+    instructorAr: 'عمر الزهراني',
+    thumbnailUrl: 'https://placehold.co/640x360/27311b/f2f5e8?text=Pump+Diagnostics',
+    durationMinutes: 19,
+    category: 'equipment',
+    status: 'in-progress',
+    progressPercent: 35,
+    enrolledCount: 775,
+  },
+  {
+    id: 'lesson-07',
+    title: 'Biological Pest Management for Tomatoes',
+    titleAr: 'المكافحة الحيوية للآفات في محاصيل الطماطم',
+    instructor: 'Eng. Layla Hassan',
+    instructorAr: 'م. ليلى حسن',
+    thumbnailUrl: 'https://placehold.co/640x360/1f2713/cfff74?text=Bio+Control',
+    durationMinutes: 15,
+    category: 'pest-control',
+    status: 'completed',
+    enrolledCount: 1580,
+  },
+  {
+    id: 'lesson-08',
+    title: 'Export Packaging & Cold-Chain Readiness',
+    titleAr: 'تجهيز التعبئة وسلسلة التبريد للتصدير',
+    instructor: 'Nadia Al-Khatib',
+    instructorAr: 'نادية الخطيب',
+    thumbnailUrl: 'https://placehold.co/640x360/1c2411/cfff74?text=Cold+Chain',
+    durationMinutes: 25,
+    category: 'business',
+    status: 'locked',
+    enrolledCount: 510,
+  },
+]
+
+/**
+ * Swap this body with a real API request when the Academy lessons endpoint is ready.
+ */
+export function getMockLessons(): Lesson[] {
+  return MOCK_LESSONS.map((lesson) => ({ ...lesson }))
+}
