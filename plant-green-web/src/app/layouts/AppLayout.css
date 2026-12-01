@@ -68,7 +68,30 @@
 
 @media (max-width: 1023px) {
   .app-shell {
-    gap: 12px;
+    display: block;
+    min-height: 100dvh;
     padding: 12px;
+  }
+
+  .app-shell .app-content {
+    width: 100%;
+  }
+
+  .app-shell .layout--app {
+    min-height: calc(100dvh - 92px);
+  }
+}
+
+@media (max-width: 480px) {
+  .app-shell {
+    padding: 8px;
+  }
+
+  .app-shell .app-content {
+    gap: 10px;
+  }
+
+  .app-shell .layout--app {
+    min-height: calc(100dvh - 78px);
   }
 }

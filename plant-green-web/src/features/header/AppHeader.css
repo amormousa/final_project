@@ -107,14 +107,23 @@
   .app-header {
     gap: var(--space-1);
     padding-inline: var(--space-2);
+    min-inline-size: 0;
+  }
+
+  .app-header > * {
+    min-inline-size: 0;
   }
 
   .app-header .farm-selector__trigger {
-    max-inline-size: min(8.25rem, 26vw);
+    max-inline-size: min(8.25rem, 30vw);
     padding-inline: var(--space-2);
   }
 
   .app-header__actions {
     gap: var(--space-1);
+  }
+
+  .app-header__actions > * {
+    flex: 0 1 auto;
   }
 }
