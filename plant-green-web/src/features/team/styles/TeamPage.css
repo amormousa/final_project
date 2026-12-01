@@ -662,6 +662,14 @@ button.team-stat-card {
   color: var(--brand-primary);
 }
 
+.team-notice--error > svg {
+  color: var(--state-error);
+}
+
+.team-notice--error {
+  border-color: var(--state-error);
+}
+
 .team-notice > button {
   margin-inline-start: auto;
   flex: 0 0 auto;
@@ -942,11 +950,22 @@ button.team-stat-card {
   display: none;
 }
 
+.team-permission-group__summary-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.team-permission-group__summary-controls input {
+  margin: 0;
+  accent-color: var(--brand-primary);
+}
+
 .team-permission-group[open] summary {
   background: var(--surface-subtle);
 }
 
-.team-permission-group[open] summary > svg {
+.team-permission-group[open] .team-permission-group__summary-controls > svg {
   transform: rotate(180deg);
 }
 
@@ -1000,6 +1019,12 @@ button.team-stat-card {
   clip-path: inset(50%);
 }
 
+.team-loading {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
 @media (max-width: 1000px) {
   .team-role-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1015,6 +1040,10 @@ button.team-stat-card {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     padding: 12px;
+  }
+
+  .team-loading {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .team-stat-card {
