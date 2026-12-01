@@ -9,6 +9,7 @@ const RoutePlaceholder = lazy(() => import('../components/layout/RoutePlaceholde
 const NotFound = lazy(() => import('../components/feedback/NotFound'))
 const AcademyPage = lazy(() => import('../features/academy/AcademyPage'))
 const WeatherPage = lazy(() => import('../features/weather/components/WeatherPage'))
+const TeamPage = lazy(() => import('../features/team/TeamPage'))
 
 export function AppRoutes() {
   return (
@@ -43,7 +44,7 @@ export function AppRoutes() {
           <Route path="academy/*" element={<AcademyPage />} />
           <Route path="account" element={<RoutePlaceholder />} />
           <Route path="account/profile" element={<RoutePlaceholder />} />
-          <Route path="account/team" element={<RoutePlaceholder />} />
+          <Route path="account/team" element={<TeamPage />} />
           <Route path="account/policies" element={<RoutePlaceholder />} />
           <Route path="settings" element={<RoutePlaceholder />} />
           <Route path="support" element={<RoutePlaceholder />} />
