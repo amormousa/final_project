@@ -14,7 +14,13 @@ import { useTeamMembers } from './hooks/useTeamMembers'
 import { useTeamRoles } from './hooks/useTeamRoles'
 import type { InviteMemberRequest, RoleWriteRequest, TeamMember, TeamRole } from './types/team.types'
 import { getTeamErrorTranslationKey } from './utils/team.utils'
-import './styles/TeamPage.css'
+import './styles/team-layout.css'
+import './styles/team-members.css'
+import './styles/team-roles.css'
+import './styles/team-notifications.css'
+import './styles/team-dialogs.css'
+import './styles/team-permissions.css'
+import './styles/team-responsive.css'
 
 type PageDialog =
   | { type: 'invite' }
