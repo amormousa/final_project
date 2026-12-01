@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+﻿import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 
 const AuthLayout = lazy(() => import('../app/layouts/AuthLayout'))
@@ -10,6 +10,7 @@ const NotFound = lazy(() => import('../components/feedback/NotFound'))
 const AcademyPage = lazy(() => import('../features/academy/AcademyPage'))
 const WeatherPage = lazy(() => import('../features/weather/components/WeatherPage'))
 const TeamPage = lazy(() => import('../features/team/TeamPage'))
+const DashboardPreview = lazy(() => import('../features/dashboard/pages/DashboardPreview'))
 
 export function AppRoutes() {
   return (
@@ -23,9 +24,14 @@ export function AppRoutes() {
         <Route path="/welcome" element={<AuthLayout />}>
           <Route index element={<RoutePlaceholder />} />
         </Route>
+        {/* Temporary public dashboard preview for deployment review. */}
+        <Route path="/dashboard-preview" element={<DashboardPreview />} />
         <Route path="/app" element={<AppLayout />}>
           <Route index element={<Navigate to="/app/dashboard" replace />} />
+          {/* Keep the original placeholder here to restore when the real dashboard is ready.
           <Route path="dashboard" element={<RoutePlaceholder />} />
+          */}
+          <Route path="dashboard" element={<DashboardPreview />} />
           <Route path="farms" element={<RoutePlaceholder />} />
           <Route path="farms/details" element={<RoutePlaceholder />} />
           <Route path="farms/zones" element={<RoutePlaceholder />} />
@@ -59,7 +65,7 @@ export function AppRoutes() {
           <Route path="support" element={<RoutePlaceholder />} />
           <Route path="*" element={<RoutePlaceholder />} />
         </Route>
-        <Route path="/" element={<Navigate to="/welcome" replace />} />
+        <Route path="/" element={<Navigate to="/app/dashboard" replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
