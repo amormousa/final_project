@@ -1,6 +1,6 @@
 import {
   Activity, BrainCircuit, Droplets, GraduationCap, LayoutDashboard,
-  PackageCheck, Repeat, RotateCcw, Settings, ShieldCheck, Store, UserRound, Users, Wallet,
+  PackageCheck, Repeat, RotateCcw, ShieldCheck, Store, UserRound, Users, Wallet,
 } from 'lucide-react'
 import type { NavSection } from '../types'
 
@@ -39,8 +39,7 @@ export const NAV: NavSection[] = [
     { id: 'academy', icon: GraduationCap, label: 'sidebar.academy', path: 'academy' },
   ] },
   { id: 'account', label: 'sidebar.account', items: [
-    { id: 'profile', icon: UserRound, label: 'sidebar.profile', path: 'account' },
+    { id: 'account', icon: UserRound, label: 'sidebar.account', path: 'account' },
     { id: 'team', icon: Users, label: 'sidebar.team', path: 'account/team' },
-    { id: 'settings', icon: Settings, label: 'sidebar.settings', path: 'settings' },
   ] },
 ]

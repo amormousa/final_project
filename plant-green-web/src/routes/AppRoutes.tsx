@@ -8,6 +8,7 @@ const AdminLayout = lazy(() => import('../app/layouts/AdminLayout'))
 const RoutePlaceholder = lazy(() => import('../components/layout/RoutePlaceholder'))
 const NotFound = lazy(() => import('../components/feedback/NotFound'))
 const AcademyPage = lazy(() => import('../features/academy/AcademyPage'))
+const AccountSettingsPage = lazy(() => import('../features/account/pages/AccountSettingsPage'))
 const WeatherPage = lazy(() => import('../features/weather/components/WeatherPage'))
 const TeamPage = lazy(() => import('../features/team/TeamPage'))
 const DashboardPreview = lazy(() => import('../features/dashboard/pages/DashboardPreview'))
@@ -48,8 +49,14 @@ export function AppRoutes() {
           <Route path="subscriptions" element={<RoutePlaceholder />} />
           <Route path="services" element={<RoutePlaceholder />} />
           <Route path="academy/*" element={<AcademyPage />} />
-          <Route path="account" element={<RoutePlaceholder />} />
-          <Route path="account/profile" element={<RoutePlaceholder />} />
+          <Route path="account" element={<Navigate to="/app/account/profile" replace />} />
+          <Route path="account/profile" element={<AccountSettingsPage />} />
+          <Route path="account/business" element={<AccountSettingsPage />} />
+          <Route path="account/farm" element={<AccountSettingsPage />} />
+          <Route path="account/security" element={<AccountSettingsPage />} />
+          <Route path="account/notifications" element={<AccountSettingsPage />} />
+          <Route path="account/preferences" element={<AccountSettingsPage />} />
+          <Route path="account/privacy" element={<AccountSettingsPage />} />
           <Route path="account/team" element={<TeamPage />} />
           <Route path="account/policies" element={<RoutePlaceholder />} />
           <Route path="settings" element={<RoutePlaceholder />} />
