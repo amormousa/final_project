@@ -1,21 +1,17 @@
 import { NavLink, Navigate, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { useAuth } from '../../../app/providers/useAuth'
+import { getAccountTabsForRole } from '../accountSettingsTabs'
+import { BusinessInformationTab } from './BusinessInformationTab'
+import { ProfileInformationTab } from './ProfileInformationTab'
 import './AccountSettingsPage.css'
-
-const ACCOUNT_TABS = [
-  { id: 'profile', labelKey: 'accountSettings.tabs.profile', placeholderKey: 'accountSettings.placeholders.profile' },
-  { id: 'business', labelKey: 'accountSettings.tabs.business', placeholderKey: 'accountSettings.placeholders.business' },
-  { id: 'farm', labelKey: 'accountSettings.tabs.farm', placeholderKey: 'accountSettings.placeholders.farm' },
-  { id: 'security', labelKey: 'accountSettings.tabs.security', placeholderKey: 'accountSettings.placeholders.security' },
-  { id: 'notifications', labelKey: 'accountSettings.tabs.notifications', placeholderKey: 'accountSettings.placeholders.notifications' },
-  { id: 'preferences', labelKey: 'accountSettings.tabs.preferences', placeholderKey: 'accountSettings.placeholders.preferences' },
-  { id: 'privacy', labelKey: 'accountSettings.tabs.privacy', placeholderKey: 'accountSettings.placeholders.privacy' },
-] as const
 
 export function AccountSettingsPage() {
   const { t, i18n } = useTranslation()
   const { pathname } = useLocation()
-  const activeTab = ACCOUNT_TABS.find((tab) => pathname.endsWith(`/account/${tab.id}`))
+  const { role } = useAuth()
+  const tabs = getAccountTabsForRole(role)
+  const activeTab = tabs.find((tab) => pathname.endsWith(`/account/${tab.id}`))
   const isRtl = i18n.resolvedLanguage?.startsWith('ar') ?? i18n.language.startsWith('ar')
 
   if (!activeTab) return <Navigate to="/app/account/profile" replace />
@@ -29,7 +25,7 @@ export function AccountSettingsPage() {
 
       <nav className="account-settings-tabs" aria-label={t('accountSettings.tabsLabel')}>
         <div className="account-settings-tabs__list">
-          {ACCOUNT_TABS.map((tab) => (
+          {tabs.map((tab) => (
             <NavLink
               key={tab.id}
               to={`/app/account/${tab.id}`}
@@ -48,7 +44,13 @@ export function AccountSettingsPage() {
 
       <section className="account-settings-page__panel" aria-labelledby="account-settings-active-tab">
         <h2 id="account-settings-active-tab">{t(activeTab.labelKey)}</h2>
-        <p>{t(activeTab.placeholderKey)}</p>
+        {activeTab.id === 'profile' ? (
+          <ProfileInformationTab />
+        ) : activeTab.id === 'business' ? (
+          <BusinessInformationTab />
+        ) : (
+          <p>{t(activeTab.placeholderKey)}</p>
+        )}
       </section>
     </div>
   )

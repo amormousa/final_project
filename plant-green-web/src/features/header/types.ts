@@ -29,6 +29,8 @@ export interface AppNotification {
 
 export interface UserSummary {
   nameKey: string
+  firstName: string
+  lastName: string
   email: string
   initials: string
 }

@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest'
+import { createBusinessInfoSchema, createProfileSchema } from '../utils/account.validation'
+
+const validationMessages = {
+  required: 'Required',
+  invalidEmail: 'Invalid email',
+}
+
+describe('account form validation schemas', () => {
+  it('requires profile names, email, and phone and checks email format', () => {
+    const schema = createProfileSchema(validationMessages)
+    const baseProfile = {
+      firstName: 'Alex',
+      lastName: 'Morgan',
+      email: 'alex@example.com',
+      phone: '1012345678',
+      dateOfBirth: '',
+      profilePicture: null,
+      newPassword: '',
+    }
+
+    expect(schema.safeParse(baseProfile).success).toBe(true)
+    expect(schema.safeParse({ ...baseProfile, firstName: '', email: 'invalid' }).success).toBe(false)
+  })
+
+  it('requires company identity and industry', () => {
+    const schema = createBusinessInfoSchema(validationMessages)
+    const baseInfo = {
+      legalCompanyName: 'Plant Green Agriculture LLC',
+      brandName: 'Plant Green',
+      vatNumber: '',
+      industry: 'crop-production',
+      companyRegistrationDocument: null,
+      website: '',
+      facebook: '',
+      instagram: '',
+      twitterX: '',
+      linkedin: '',
+    }
+
+    expect(schema.safeParse(baseInfo).success).toBe(true)
+    expect(schema.safeParse({ ...baseInfo, industry: '' }).success).toBe(false)
+  })
+})
