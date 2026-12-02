@@ -1,5 +1,12 @@
 import { MOCK_USER } from '../../../../data/mock/user'
-import type { AccountIndustryOption, BusinessInfoData, ProfileData } from '../../types/account.types'
+import type {
+  AccountIndustryOption,
+  ActiveSession,
+  BusinessInfoData,
+  NotificationPreferencesData,
+  ProfileData,
+  SecuritySettingsData,
+} from '../../types/account.types'
 
 export const MOCK_PROFILE: ProfileData = {
   firstName: MOCK_USER.firstName,
@@ -21,6 +28,47 @@ export const MOCK_BUSINESS_INFO: BusinessInfoData = {
   instagram: '',
   twitterX: '',
   linkedin: '',
+}
+
+export const MOCK_SECURITY_SETTINGS: SecuritySettingsData = {
+  twoFactorEnabled: false,
+}
+
+export const MOCK_ACTIVE_SESSIONS: ActiveSession[] = [
+  {
+    id: 'session-current',
+    device: 'Windows PC',
+    browser: 'Chrome',
+    location: 'Cairo, Egypt',
+    lastActivity: '2026-12-02T00:20:00.000Z',
+    isCurrentDevice: true,
+  },
+  {
+    id: 'session-mobile',
+    device: 'iPhone 15',
+    browser: 'Safari',
+    location: 'Alexandria, Egypt',
+    lastActivity: '2026-12-01T18:45:00.000Z',
+    isCurrentDevice: false,
+  },
+  {
+    id: 'session-laptop',
+    device: 'MacBook Air',
+    browser: 'Firefox',
+    location: 'Amman, Jordan',
+    lastActivity: '2026-11-29T10:15:00.000Z',
+    isCurrentDevice: false,
+  },
+]
+
+export const MOCK_NOTIFICATION_PREFERENCES: NotificationPreferencesData = {
+  irrigation: { inApp: true, email: true },
+  soilMoisture: { inApp: true, email: false },
+  weather: { inApp: true, email: true },
+  deviceSensor: { inApp: true, email: true },
+  security: { inApp: true, email: true },
+  teamActivity: { inApp: true, email: false },
+  systemUpdates: { inApp: true, email: false },
 }
 
 export const MOCK_INDUSTRIES: AccountIndustryOption[] = [

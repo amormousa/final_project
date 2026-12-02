@@ -4,7 +4,9 @@ import { useAuth } from '../../../app/providers/useAuth'
 import { getAccountTabsForRole } from '../accountSettingsTabs'
 import { BusinessInformationTab } from './BusinessInformationTab'
 import { FarmInformationTab } from './FarmInformationTab'
+import { NotificationPreferencesTab } from './NotificationPreferencesTab'
 import { ProfileInformationTab } from './ProfileInformationTab'
+import { SecurityTab } from './SecurityTab'
 import './AccountSettingsPage.css'
 
 export function AccountSettingsPage() {
@@ -51,6 +53,10 @@ export function AccountSettingsPage() {
           <BusinessInformationTab />
         ) : activeTab.id === 'farm' ? (
           <FarmInformationTab />
+        ) : activeTab.id === 'security' ? (
+          <SecurityTab />
+        ) : activeTab.id === 'notifications' ? (
+          <NotificationPreferencesTab />
         ) : (
           <p>{t(activeTab.placeholderKey)}</p>
         )}

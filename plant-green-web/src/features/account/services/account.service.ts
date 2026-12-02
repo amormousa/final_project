@@ -1,20 +1,44 @@
 import { MOCK_FARMS } from '../../../data/mock/farms'
 import type { Farm } from '../../header/types'
-import { MOCK_BUSINESS_INFO, MOCK_PROFILE } from '../data/mock/account'
+import {
+  MOCK_ACTIVE_SESSIONS,
+  MOCK_BUSINESS_INFO,
+  MOCK_NOTIFICATION_PREFERENCES,
+  MOCK_PROFILE,
+  MOCK_SECURITY_SETTINGS,
+} from '../data/mock/account'
 import type {
+  ActiveSession,
   BusinessInfoData,
   FarmInformationData,
+  NotificationPreferencesData,
+  PasswordUpdateData,
   ProfileData,
-  ProfileUpdateData,
-  ProfileUpdateResult,
+  SecuritySettingsData,
 } from '../types/account.types'
 import { mockDelay } from '../../../services/mockDelay'
 
 let profileState = { ...MOCK_PROFILE }
 let businessInfoState = { ...MOCK_BUSINESS_INFO }
+let securitySettingsState = { ...MOCK_SECURITY_SETTINGS }
+let activeSessionsState = MOCK_ACTIVE_SESSIONS.map((session) => ({ ...session }))
+let notificationPreferencesState = copyNotificationPreferences(MOCK_NOTIFICATION_PREFERENCES)
 
 const copyProfile = (profile: ProfileData): ProfileData => ({ ...profile })
 const copyBusinessInfo = (businessInfo: BusinessInfoData): BusinessInfoData => ({ ...businessInfo })
+function copyNotificationPreferences(
+  preferences: NotificationPreferencesData,
+): NotificationPreferencesData {
+  return {
+    irrigation: { ...preferences.irrigation },
+    soilMoisture: { ...preferences.soilMoisture },
+    weather: { ...preferences.weather },
+    deviceSensor: { ...preferences.deviceSensor },
+    security: { ...preferences.security },
+    teamActivity: { ...preferences.teamActivity },
+    systemUpdates: { ...preferences.systemUpdates },
+  }
+}
 const copyFarm = (farm: Farm): Farm => ({
   ...farm,
   mainCrops: [...farm.mainCrops],
@@ -34,7 +58,7 @@ export async function getProfile(): Promise<ProfileData> {
   return copyProfile(profileState)
 }
 
-export async function updateProfile(data: ProfileUpdateData): Promise<ProfileUpdateResult> {
+export async function updateProfile(data: ProfileData): Promise<ProfileData> {
   await mockDelay(undefined)
   profileState = {
     firstName: data.firstName.trim(),
@@ -44,10 +68,7 @@ export async function updateProfile(data: ProfileUpdateData): Promise<ProfileUpd
     dateOfBirth: data.dateOfBirth,
     profilePicture: data.profilePicture,
   }
-  return {
-    profile: copyProfile(profileState),
-    passwordUpdated: Boolean(data.newPassword?.trim()),
-  }
+  return copyProfile(profileState)
 }
 
 export async function getBusinessInfo(): Promise<BusinessInfoData> {
@@ -69,6 +90,48 @@ export async function updateBusinessInfo(data: BusinessInfoData): Promise<Busine
     linkedin: data.linkedin.trim(),
   }
   return copyBusinessInfo(businessInfoState)
+}
+
+export async function getSecuritySettings(): Promise<SecuritySettingsData> {
+  await mockDelay(undefined)
+  return { ...securitySettingsState }
+}
+
+export async function updatePassword(data: PasswordUpdateData): Promise<void> {
+  if (!data.currentPassword || !data.newPassword) throw new Error('Both password fields are required')
+  await mockDelay(undefined)
+}
+
+export async function toggleTwoFactor(): Promise<SecuritySettingsData> {
+  await mockDelay(undefined)
+  securitySettingsState = { twoFactorEnabled: !securitySettingsState.twoFactorEnabled }
+  return { ...securitySettingsState }
+}
+
+export async function getActiveSessions(): Promise<ActiveSession[]> {
+  await mockDelay(undefined)
+  return activeSessionsState.map((session) => ({ ...session }))
+}
+
+export async function endSession(sessionId: string): Promise<void> {
+  await mockDelay(undefined)
+  if (!activeSessionsState.some((session) => session.id === sessionId)) {
+    throw new Error(`Unknown session id: ${sessionId}`)
+  }
+  activeSessionsState = activeSessionsState.filter((session) => session.id !== sessionId)
+}
+
+export async function getNotificationPreferences(): Promise<NotificationPreferencesData> {
+  await mockDelay(undefined)
+  return copyNotificationPreferences(notificationPreferencesState)
+}
+
+export async function updateNotificationPreferences(
+  data: NotificationPreferencesData,
+): Promise<NotificationPreferencesData> {
+  await mockDelay(undefined)
+  notificationPreferencesState = copyNotificationPreferences(data)
+  return copyNotificationPreferences(notificationPreferencesState)
 }
 
 export async function getFarmInformation(farmId: string): Promise<Farm> {

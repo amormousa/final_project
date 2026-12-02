@@ -9,14 +9,40 @@ export interface ProfileData {
   profilePicture: File | null
 }
 
-export interface ProfileUpdateData extends ProfileData {
-  newPassword?: string
+export interface SecuritySettingsData {
+  twoFactorEnabled: boolean
 }
 
-export interface ProfileUpdateResult {
-  profile: ProfileData
-  passwordUpdated: boolean
+export interface PasswordUpdateData {
+  currentPassword: string
+  newPassword: string
 }
+
+export interface ActiveSession {
+  id: string
+  device: string
+  browser: string
+  location: string
+  lastActivity: string
+  isCurrentDevice: boolean
+}
+
+export interface NotificationChannelPreference {
+  inApp: boolean
+  email: boolean
+}
+
+export interface NotificationPreferencesData {
+  irrigation: NotificationChannelPreference
+  soilMoisture: NotificationChannelPreference
+  weather: NotificationChannelPreference
+  deviceSensor: NotificationChannelPreference
+  security: NotificationChannelPreference
+  teamActivity: NotificationChannelPreference
+  systemUpdates: NotificationChannelPreference
+}
+
+export type NotificationPreferenceKey = keyof NotificationPreferencesData
 
 export interface BusinessInfoData {
   legalCompanyName: string

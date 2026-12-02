@@ -1,9 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { MOCK_USER } from '../../../data/mock/user'
 import {
+  endSession,
   getBusinessInfo,
+  getActiveSessions,
   getFarmInformation,
+  getNotificationPreferences,
   getProfile,
+  getSecuritySettings,
+  toggleTwoFactor,
+  updateNotificationPreferences,
+  updatePassword,
   updateBusinessInfo,
   updateFarmInformation,
   updateProfile,
@@ -15,9 +22,8 @@ describe('account mock service', () => {
     expect(profile.email).toBe(MOCK_USER.email)
     expect(profile.firstName).toBe(MOCK_USER.firstName)
 
-    const result = await updateProfile({ ...profile, firstName: '  Sam  ', newPassword: 'new-password' })
-    expect(result.profile.firstName).toBe('Sam')
-    expect(result.passwordUpdated).toBe(true)
+    const updatedProfile = await updateProfile({ ...profile, firstName: '  Sam  ' })
+    expect(updatedProfile.firstName).toBe('Sam')
     expect((await getProfile()).firstName).toBe('Sam')
   })
 
@@ -55,5 +61,30 @@ describe('account mock service', () => {
 
   it('rejects requests for an unknown farm', async () => {
     await expect(getFarmInformation('missing-farm')).rejects.toThrow('Unknown farm id')
+  })
+
+  it('updates mock security settings and removes ended sessions', async () => {
+    expect((await getSecuritySettings()).twoFactorEnabled).toBe(false)
+    expect((await toggleTwoFactor()).twoFactorEnabled).toBe(true)
+    expect((await toggleTwoFactor()).twoFactorEnabled).toBe(false)
+    await updatePassword({ currentPassword: 'current', newPassword: 'new' })
+
+    expect((await getActiveSessions()).map((session) => session.id)).toContain('session-mobile')
+    await endSession('session-mobile')
+    expect((await getActiveSessions()).map((session) => session.id)).not.toContain('session-mobile')
+    await expect(endSession('session-mobile')).rejects.toThrow('Unknown session id')
+  })
+
+  it('stores notification preference updates as independent mock state', async () => {
+    const preferences = await getNotificationPreferences()
+    const updatedPreferences = {
+      ...preferences,
+      irrigation: { ...preferences.irrigation, email: false },
+    }
+
+    await updateNotificationPreferences(updatedPreferences)
+    expect((await getNotificationPreferences()).irrigation.email).toBe(false)
+    expect(preferences.irrigation.email).toBe(true)
+    await updateNotificationPreferences(preferences)
   })
 })

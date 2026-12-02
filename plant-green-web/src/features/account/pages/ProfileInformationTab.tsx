@@ -16,11 +16,10 @@ const EMPTY_PROFILE: ProfileFormValues = {
   phone: '',
   dateOfBirth: '',
   profilePicture: null,
-  newPassword: '',
 }
 
 function toFormValues(profile: ProfileData): ProfileFormValues {
-  return { ...profile, newPassword: '' }
+  return { ...profile }
 }
 
 function ProfilePictureAvatar({ file, initials }: { file: File | null; initials: string }) {
@@ -57,7 +56,6 @@ export function ProfileInformationTab() {
   const [savedProfile, setSavedProfile] = useState<ProfileData | null>(null)
   const [loadError, setLoadError] = useState(false)
   const [status, setStatus] = useState<{ kind: 'success' | 'error'; message: string } | null>(null)
-  const [passwordVisible, setPasswordVisible] = useState(false)
   const isRtl = i18n.resolvedLanguage?.startsWith('ar') ?? i18n.language.startsWith('ar')
   const validationSchema = createProfileSchema({
     required: t('accountSettings.messages.required'),
@@ -122,15 +120,12 @@ export function ProfileInformationTab() {
 
     setIsSaving(true)
     try {
-      const result = await updateProfile(values)
-      setSavedProfile(result.profile)
-      reset(toFormValues(result.profile))
-      setPasswordVisible(false)
+      const profile = await updateProfile(values)
+      setSavedProfile(profile)
+      reset(toFormValues(profile))
       setStatus({
         kind: 'success',
-        message: t(result.passwordUpdated
-          ? 'accountSettings.messages.profileSavedWithPassword'
-          : 'accountSettings.messages.profileSaved'),
+        message: t('accountSettings.messages.profileSaved'),
       })
     } catch {
       setStatus({ kind: 'error', message: t('accountSettings.messages.saveError') })
@@ -143,7 +138,6 @@ export function ProfileInformationTab() {
     if (!savedProfile) return
     reset(toFormValues(savedProfile))
     clearErrors()
-    setPasswordVisible(false)
     setStatus(null)
   }
 
@@ -300,39 +294,6 @@ export function ProfileInformationTab() {
               />
             )}
           />
-        </div>
-      </section>
-
-      <section className="account-form__section" aria-labelledby="account-password-heading">
-        <h3 id="account-password-heading">{t('accountSettings.profile.passwordSection')}</h3>
-        <div className="account-form__password-field">
-          <Controller
-            name="newPassword"
-            control={control}
-            render={({ field }) => (
-              <TextField
-                name={field.name}
-                type={passwordVisible ? 'text' : 'password'}
-                value={field.value}
-                onBlur={field.onBlur}
-                onChange={(event) => {
-                  field.onChange(event)
-                  setStatus(null)
-                }}
-                label={t('accountSettings.profile.newPassword')}
-                helperText={t('accountSettings.profile.passwordHelper')}
-                dir={isRtl ? 'rtl' : 'ltr'}
-              />
-            )}
-          />
-          <button
-            className="account-form__text-button"
-            type="button"
-            aria-pressed={passwordVisible}
-            onClick={() => setPasswordVisible((visible) => !visible)}
-          >
-            {t(passwordVisible ? 'accountSettings.profile.hidePassword' : 'accountSettings.profile.showPassword')}
-          </button>
         </div>
       </section>
 

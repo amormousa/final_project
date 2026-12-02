@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { createBusinessInfoSchema, createProfileSchema } from '../utils/account.validation'
+import {
+  createBusinessInfoSchema,
+  createPasswordChangeSchema,
+  createProfileSchema,
+} from '../utils/account.validation'
 
 const validationMessages = {
   required: 'Required',
@@ -16,11 +20,28 @@ describe('account form validation schemas', () => {
       phone: '1012345678',
       dateOfBirth: '',
       profilePicture: null,
-      newPassword: '',
     }
 
     expect(schema.safeParse(baseProfile).success).toBe(true)
     expect(schema.safeParse({ ...baseProfile, firstName: '', email: 'invalid' }).success).toBe(false)
+  })
+
+  it('requires matching new and confirmation passwords', () => {
+    const schema = createPasswordChangeSchema({
+      required: 'Required',
+      passwordMismatch: 'Passwords do not match',
+    })
+
+    expect(schema.safeParse({
+      currentPassword: 'current',
+      newPassword: 'new-password',
+      confirmPassword: 'new-password',
+    }).success).toBe(true)
+    expect(schema.safeParse({
+      currentPassword: 'current',
+      newPassword: 'new-password',
+      confirmPassword: 'different-password',
+    }).success).toBe(false)
   })
 
   it('requires company identity and industry', () => {

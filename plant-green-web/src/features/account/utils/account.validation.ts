@@ -13,7 +13,20 @@ export function createProfileSchema(messages: AccountValidationMessages) {
     phone: z.string().trim().min(1, messages.required),
     dateOfBirth: z.string(),
     profilePicture: z.custom<File | null>(),
-    newPassword: z.string(),
+  })
+}
+
+export function createPasswordChangeSchema(messages: {
+  required: string
+  passwordMismatch: string
+}) {
+  return z.object({
+    currentPassword: z.string().min(1, messages.required),
+    newPassword: z.string().min(1, messages.required),
+    confirmPassword: z.string().min(1, messages.required),
+  }).refine((values) => values.newPassword === values.confirmPassword, {
+    path: ['confirmPassword'],
+    message: messages.passwordMismatch,
   })
 }
 
