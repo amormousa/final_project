@@ -47,6 +47,17 @@ textarea {
   font: inherit;
 }
 
+option {
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+}
+
+option:checked,
+option:hover {
+  background-color: var(--color-lime);
+  color: var(--color-olive);
+}
+
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring);
   outline-offset: var(--focus-ring-offset);

@@ -444,11 +444,6 @@
   color-scheme: dark;
 }
 
-[data-dark='true'] .weather-page__scenario-select option {
-  background: var(--surface-card);
-  color: var(--text-primary);
-}
-
 [data-dark='true'] .weather-alert-btn {
   border-color: var(--border-default, var(--color-header-border-dark));
   color: var(--text-primary, var(--color-header-text-dark));
