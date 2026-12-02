@@ -1,17 +1,25 @@
-import { NavLink, Navigate, useLocation } from 'react-router-dom'
+import { NavLink, Navigate, useLocation, useOutletContext } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../../app/providers/useAuth'
 import { getAccountTabsForRole } from '../accountSettingsTabs'
 import { BusinessInformationTab } from './BusinessInformationTab'
 import { FarmInformationTab } from './FarmInformationTab'
 import { NotificationPreferencesTab } from './NotificationPreferencesTab'
+import { PreferencesTab } from './PreferencesTab'
 import { ProfileInformationTab } from './ProfileInformationTab'
+import { PrivacyTab } from './PrivacyTab'
 import { SecurityTab } from './SecurityTab'
 import './AccountSettingsPage.css'
+
+interface AccountLayoutContext {
+  dark: boolean
+  onDarkChange: (dark: boolean) => void
+}
 
 export function AccountSettingsPage() {
   const { t, i18n } = useTranslation()
   const { pathname } = useLocation()
+  const { dark, onDarkChange } = useOutletContext<AccountLayoutContext>()
   const { role } = useAuth()
   const tabs = getAccountTabsForRole(role)
   const activeTab = tabs.find((tab) => pathname.endsWith(`/account/${tab.id}`))
@@ -57,8 +65,12 @@ export function AccountSettingsPage() {
           <SecurityTab />
         ) : activeTab.id === 'notifications' ? (
           <NotificationPreferencesTab />
+        ) : activeTab.id === 'preferences' ? (
+          <PreferencesTab dark={dark} onDarkChange={onDarkChange} />
+        ) : activeTab.id === 'privacy' ? (
+          <PrivacyTab />
         ) : (
-          <p>{t(activeTab.placeholderKey)}</p>
+          null
         )}
       </section>
     </div>

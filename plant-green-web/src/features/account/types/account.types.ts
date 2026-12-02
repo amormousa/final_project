@@ -44,6 +44,14 @@ export interface NotificationPreferencesData {
 
 export type NotificationPreferenceKey = keyof NotificationPreferencesData
 
+export interface UserPreferencesData {
+  defaultFarmId: string
+}
+
+export interface PrivacySettingsData {
+  shareMinimumDataWithAI: boolean
+}
+
 export interface BusinessInfoData {
   legalCompanyName: string
   brandName: string

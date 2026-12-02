@@ -6,10 +6,16 @@ import {
   getActiveSessions,
   getFarmInformation,
   getNotificationPreferences,
+  getPrivacySettings,
   getProfile,
   getSecuritySettings,
+  getUserPreferences,
+  requestAccountDeletion,
+  requestDataExport,
   toggleTwoFactor,
+  updatePrivacySettings,
   updateNotificationPreferences,
+  updateUserPreferences,
   updatePassword,
   updateBusinessInfo,
   updateFarmInformation,
@@ -86,5 +92,30 @@ describe('account mock service', () => {
     expect((await getNotificationPreferences()).irrigation.email).toBe(false)
     expect(preferences.irrigation.email).toBe(true)
     await updateNotificationPreferences(preferences)
+  })
+
+  it('stores only the default farm in user preferences', async () => {
+    const preferences = await getUserPreferences()
+    const updatedPreferences = await updateUserPreferences({ defaultFarmId: 'farm-west' })
+
+    expect(updatedPreferences.defaultFarmId).toBe('farm-west')
+    expect((await getUserPreferences()).defaultFarmId).toBe('farm-west')
+    await expect(updateUserPreferences({ defaultFarmId: 'missing-farm' })).rejects.toThrow('Unknown farm id')
+    await updateUserPreferences(preferences)
+  })
+
+  it('stores mock privacy settings and makes export/deletion requests without deleting account data', async () => {
+    const settings = await getPrivacySettings()
+    const updatedSettings = await updatePrivacySettings({ shareMinimumDataWithAI: true })
+    const profileBeforeRequests = await getProfile()
+
+    expect(updatedSettings.shareMinimumDataWithAI).toBe(true)
+    expect((await getPrivacySettings()).shareMinimumDataWithAI).toBe(true)
+    expect(settings.shareMinimumDataWithAI).toBe(false)
+
+    await expect(requestDataExport()).resolves.toBeUndefined()
+    await expect(requestAccountDeletion()).resolves.toBeUndefined()
+    expect(await getProfile()).toEqual(profileBeforeRequests)
+    await updatePrivacySettings(settings)
   })
 })

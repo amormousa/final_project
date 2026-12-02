@@ -5,8 +5,11 @@ import type {
   BusinessInfoData,
   NotificationPreferencesData,
   ProfileData,
+  PrivacySettingsData,
   SecuritySettingsData,
+  UserPreferencesData,
 } from '../../types/account.types'
+import { MOCK_FARMS } from '../../../../data/mock/farms'
 
 export const MOCK_PROFILE: ProfileData = {
   firstName: MOCK_USER.firstName,
@@ -69,6 +72,14 @@ export const MOCK_NOTIFICATION_PREFERENCES: NotificationPreferencesData = {
   security: { inApp: true, email: true },
   teamActivity: { inApp: true, email: false },
   systemUpdates: { inApp: true, email: false },
+}
+
+export const MOCK_USER_PREFERENCES: UserPreferencesData = {
+  defaultFarmId: MOCK_FARMS[0].id,
+}
+
+export const MOCK_PRIVACY_SETTINGS: PrivacySettingsData = {
+  shareMinimumDataWithAI: false,
 }
 
 export const MOCK_INDUSTRIES: AccountIndustryOption[] = [

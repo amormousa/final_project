@@ -4,8 +4,10 @@ import {
   MOCK_ACTIVE_SESSIONS,
   MOCK_BUSINESS_INFO,
   MOCK_NOTIFICATION_PREFERENCES,
+  MOCK_PRIVACY_SETTINGS,
   MOCK_PROFILE,
   MOCK_SECURITY_SETTINGS,
+  MOCK_USER_PREFERENCES,
 } from '../data/mock/account'
 import type {
   ActiveSession,
@@ -13,8 +15,10 @@ import type {
   FarmInformationData,
   NotificationPreferencesData,
   PasswordUpdateData,
+  PrivacySettingsData,
   ProfileData,
   SecuritySettingsData,
+  UserPreferencesData,
 } from '../types/account.types'
 import { mockDelay } from '../../../services/mockDelay'
 
@@ -23,6 +27,8 @@ let businessInfoState = { ...MOCK_BUSINESS_INFO }
 let securitySettingsState = { ...MOCK_SECURITY_SETTINGS }
 let activeSessionsState = MOCK_ACTIVE_SESSIONS.map((session) => ({ ...session }))
 let notificationPreferencesState = copyNotificationPreferences(MOCK_NOTIFICATION_PREFERENCES)
+let userPreferencesState = { ...MOCK_USER_PREFERENCES }
+let privacySettingsState = { ...MOCK_PRIVACY_SETTINGS }
 
 const copyProfile = (profile: ProfileData): ProfileData => ({ ...profile })
 const copyBusinessInfo = (businessInfo: BusinessInfoData): BusinessInfoData => ({ ...businessInfo })
@@ -132,6 +138,43 @@ export async function updateNotificationPreferences(
   await mockDelay(undefined)
   notificationPreferencesState = copyNotificationPreferences(data)
   return copyNotificationPreferences(notificationPreferencesState)
+}
+
+export async function getUserPreferences(): Promise<UserPreferencesData> {
+  await mockDelay(undefined)
+  return { ...userPreferencesState }
+}
+
+export async function updateUserPreferences(
+  data: UserPreferencesData,
+): Promise<UserPreferencesData> {
+  await mockDelay(undefined)
+  if (!MOCK_FARMS.some((farm) => farm.id === data.defaultFarmId)) {
+    throw new Error(`Unknown farm id: ${data.defaultFarmId}`)
+  }
+  userPreferencesState = { ...data }
+  return { ...userPreferencesState }
+}
+
+export async function getPrivacySettings(): Promise<PrivacySettingsData> {
+  await mockDelay(undefined)
+  return { ...privacySettingsState }
+}
+
+export async function updatePrivacySettings(
+  data: PrivacySettingsData,
+): Promise<PrivacySettingsData> {
+  await mockDelay(undefined)
+  privacySettingsState = { ...data }
+  return { ...privacySettingsState }
+}
+
+export async function requestDataExport(): Promise<void> {
+  await mockDelay(undefined)
+}
+
+export async function requestAccountDeletion(): Promise<void> {
+  await mockDelay(undefined)
 }
 
 export async function getFarmInformation(farmId: string): Promise<Farm> {
