@@ -18,6 +18,7 @@ export function FarmProvider({ children }: PropsWithChildren) {
   const storage = getBrowserStorage()
   const farmsState = useFarms()
   const persistedDefault = useRef(false)
+  const farmSwitchGuard = useRef<(() => boolean) | null>(null)
   const [storedFarmId, setStoredFarmId] = useState(() => {
     if (!storage) return null
     try {
@@ -57,6 +58,7 @@ export function FarmProvider({ children }: PropsWithChildren) {
   const selectFarm = useCallback((farmId: string) => {
     const farm = farmsState.farms.find((candidate) => candidate.id === farmId)
     if (!farm) return
+    if (farm.id !== selectedFarmId && farmSwitchGuard.current && !farmSwitchGuard.current()) return
     setStoredFarmId(farmId)
     setCachedFarmNameKey(farm.nameKey)
     persistedDefault.current = true
@@ -66,7 +68,14 @@ export function FarmProvider({ children }: PropsWithChildren) {
     } catch (cause: unknown) {
       console.error('Could not persist the selected farm', cause)
     }
-  }, [farmsState.farms, storage])
+  }, [farmsState.farms, selectedFarmId, storage])
+
+  const registerFarmSwitchGuard = useCallback((guard: () => boolean) => {
+    farmSwitchGuard.current = guard
+    return () => {
+      if (farmSwitchGuard.current === guard) farmSwitchGuard.current = null
+    }
+  }, [])
 
   const value = useMemo(() => ({
     farms: farmsState.farms,
@@ -75,8 +84,18 @@ export function FarmProvider({ children }: PropsWithChildren) {
     loading: farmsState.loading,
     error: farmsState.error,
     selectFarm,
+    registerFarmSwitchGuard,
     retry: farmsState.retry,
-  }), [cachedFarmNameKey, farmsState.error, farmsState.farms, farmsState.loading, farmsState.retry, selectFarm, selectedFarm])
+  }), [
+    cachedFarmNameKey,
+    farmsState.error,
+    farmsState.farms,
+    farmsState.loading,
+    farmsState.retry,
+    registerFarmSwitchGuard,
+    selectFarm,
+    selectedFarm,
+  ])
 
   return <FarmContext.Provider value={value}>{children}</FarmContext.Provider>
 }

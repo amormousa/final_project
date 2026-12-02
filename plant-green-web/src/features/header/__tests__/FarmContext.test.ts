@@ -3,9 +3,22 @@ import type { Farm } from '../types'
 import { persistDefaultFarmId, persistFarmId, readPersistedFarmId, resolveSelectedFarmId } from '../context/farmStorage'
 
 describe('FarmContext persistence helpers', () => {
+  const createFarm = (id: string, nameKey: string, locationKey: string): Farm => ({
+    id,
+    nameKey,
+    locationKey,
+    name: id,
+    location: 'Test location',
+    size: 1,
+    areaUnit: 'acre',
+    soilType: 'loam',
+    mainCrops: [],
+    documents: [],
+  })
+
   const farms: Farm[] = [
-    { id: 'farm-one', nameKey: 'farm.one', locationKey: 'location.one' },
-    { id: 'farm-two', nameKey: 'farm.two', locationKey: 'location.two' },
+    createFarm('farm-one', 'farm.one', 'location.one'),
+    createFarm('farm-two', 'farm.two', 'location.two'),
   ]
 
   it('falls back to the first farm when storage has no selection', () => {

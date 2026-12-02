@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useAuth } from '../../../app/providers/useAuth'
 import { getAccountTabsForRole } from '../accountSettingsTabs'
 import { BusinessInformationTab } from './BusinessInformationTab'
+import { FarmInformationTab } from './FarmInformationTab'
 import { ProfileInformationTab } from './ProfileInformationTab'
 import './AccountSettingsPage.css'
 
@@ -48,6 +49,8 @@ export function AccountSettingsPage() {
           <ProfileInformationTab />
         ) : activeTab.id === 'business' ? (
           <BusinessInformationTab />
+        ) : activeTab.id === 'farm' ? (
+          <FarmInformationTab />
         ) : (
           <p>{t(activeTab.placeholderKey)}</p>
         )}

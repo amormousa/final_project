@@ -1,3 +1,5 @@
+import type { Farm } from '../../header/types'
+
 export interface ProfileData {
   firstName: string
   lastName: string
@@ -33,3 +35,5 @@ export interface AccountIndustryOption {
   value: string
   labelKey: string
 }
+
+export type FarmInformationData = Omit<Farm, 'id' | 'nameKey' | 'locationKey'>

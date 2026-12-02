@@ -161,6 +161,143 @@
   grid-column: 1 / -1;
 }
 
+.account-form__textarea {
+  display: block;
+  inline-size: 100%;
+  min-block-size: calc(var(--control-height-lg) * 2);
+  padding: var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font: inherit;
+  line-height: var(--leading-normal);
+  resize: vertical;
+}
+
+.account-form__textarea:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.account-farm__current-image {
+  display: block;
+  max-inline-size: min(100%, 32rem);
+  max-block-size: 18rem;
+  margin-block-end: var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+}
+
+.account-farm__document-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.account-farm__document {
+  display: flex;
+  min-inline-size: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+}
+
+.account-farm__document-info {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--space-1);
+}
+
+.account-farm__document-type,
+.account-farm__document-date {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.account-farm__document-name {
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+}
+
+.account-farm__document-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.account-farm__document-actions a {
+  color: var(--brand-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+}
+
+.account-farm__insurance {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+}
+
+.account-farm__insurance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.account-farm__insurance-policy {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.account-farm__insurance-policy span {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.account-farm__insurance-status {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.account-farm__insurance-status--active {
+  background: var(--status-success-bg);
+  color: var(--status-success-fg);
+}
+
+.account-farm__insurance-status--expired {
+  background: var(--status-danger-bg);
+  color: var(--status-danger-fg);
+}
+
+.account-farm__insurance-details {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.account-farm__insurance-details strong,
+.account-farm__insurance-details time {
+  color: var(--text-primary);
+}
+
 .account-form__password-field {
   display: grid;
   justify-items: start;
@@ -237,5 +374,15 @@
 
   .account-form__field--full {
     grid-column: auto;
+  }
+
+  .account-farm__document {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .account-farm__insurance-header {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

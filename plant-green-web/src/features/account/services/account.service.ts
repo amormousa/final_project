@@ -1,6 +1,9 @@
+import { MOCK_FARMS } from '../../../data/mock/farms'
+import type { Farm } from '../../header/types'
 import { MOCK_BUSINESS_INFO, MOCK_PROFILE } from '../data/mock/account'
 import type {
   BusinessInfoData,
+  FarmInformationData,
   ProfileData,
   ProfileUpdateData,
   ProfileUpdateResult,
@@ -12,6 +15,19 @@ let businessInfoState = { ...MOCK_BUSINESS_INFO }
 
 const copyProfile = (profile: ProfileData): ProfileData => ({ ...profile })
 const copyBusinessInfo = (businessInfo: BusinessInfoData): BusinessInfoData => ({ ...businessInfo })
+const copyFarm = (farm: Farm): Farm => ({
+  ...farm,
+  mainCrops: [...farm.mainCrops],
+  documents: farm.documents.map((document) => ({ ...document })),
+  insuranceSummary: farm.insuranceSummary ? { ...farm.insuranceSummary } : undefined,
+})
+let farmInformationState = MOCK_FARMS.map(copyFarm)
+
+function findFarm(farmId: string): Farm {
+  const farm = farmInformationState.find((candidate) => candidate.id === farmId)
+  if (!farm) throw new Error(`Unknown farm id: ${farmId}`)
+  return farm
+}
 
 export async function getProfile(): Promise<ProfileData> {
   await mockDelay(undefined)
@@ -53,4 +69,28 @@ export async function updateBusinessInfo(data: BusinessInfoData): Promise<Busine
     linkedin: data.linkedin.trim(),
   }
   return copyBusinessInfo(businessInfoState)
+}
+
+export async function getFarmInformation(farmId: string): Promise<Farm> {
+  await mockDelay(undefined)
+  return copyFarm(findFarm(farmId))
+}
+
+export async function updateFarmInformation(
+  farmId: string,
+  data: FarmInformationData,
+): Promise<Farm> {
+  await mockDelay(undefined)
+  const currentFarm = findFarm(farmId)
+  const updatedFarm: Farm = {
+    ...currentFarm,
+    ...data,
+    mainCrops: [...data.mainCrops],
+    documents: data.documents.map((document) => ({ ...document })),
+    insuranceSummary: data.insuranceSummary ? { ...data.insuranceSummary } : undefined,
+  }
+  farmInformationState = farmInformationState.map((farm) => (
+    farm.id === farmId ? updatedFarm : farm
+  ))
+  return copyFarm(updatedFarm)
 }

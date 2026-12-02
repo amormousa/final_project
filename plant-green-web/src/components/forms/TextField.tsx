@@ -1,7 +1,7 @@
 import { useId, type InputHTMLAttributes, type ReactNode } from 'react'
 import './forms.css'
 
-export type TextFieldType = 'text' | 'email' | 'tel' | 'password' | 'date'
+export type TextFieldType = 'text' | 'email' | 'tel' | 'password' | 'date' | 'number'
 
 export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
   label: string
