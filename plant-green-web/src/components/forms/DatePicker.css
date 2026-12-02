@@ -31,7 +31,7 @@
 .pg-date-picker__popover {
   position: absolute;
   z-index: var(--z-popover);
-  inset-block-start: calc(100% + var(--space-2));
+  inset-block-end: calc(100% + var(--space-2));
   inset-inline-start: 0;
   inline-size: min(320px, calc(100vw - 32px));
   padding: var(--space-3);
