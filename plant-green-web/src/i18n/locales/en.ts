@@ -242,13 +242,6 @@ export default {
       required: 'This field is required.',
       invalidEmail: 'Enter a valid email address.',
     },
-    placeholders: {
-      farm: 'Farm Information tab content will be added in Phase 4.',
-      security: 'Security tab content will be added in Phase 5.',
-      notifications: 'Notifications tab content will be added in Phase 5.',
-      preferences: 'Preferences tab content will be added in Phase 6.',
-      privacy: 'Privacy tab content will be added in Phase 6.',
-    },
   },
   team: {
     title: 'Team Management',
@@ -406,10 +399,8 @@ export default {
     subscriptions: 'Subscriptions',
     academy: 'Academy',
     account: 'Account',
-    profile: 'Farm Profile',
     team: 'Team Management',
     policies: 'Policies & Claims',
-    settings: 'Settings',
   },
   header: {
     openNavigation: 'Open navigation',
@@ -537,7 +528,6 @@ export default {
       myAccount: 'My account',
       team: 'Team',
       policies: 'Policies',
-      settings: 'Settings',
       support: 'Support',
     },
   },

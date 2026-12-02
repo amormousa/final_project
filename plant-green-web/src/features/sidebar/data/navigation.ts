@@ -39,7 +39,7 @@ export const NAV: NavSection[] = [
     { id: 'academy', icon: GraduationCap, label: 'sidebar.academy', path: 'academy' },
   ] },
   { id: 'account', label: 'sidebar.account', items: [
-    { id: 'account', icon: UserRound, label: 'sidebar.account', path: 'account' },
+    { id: 'account', icon: UserRound, label: 'sidebar.account', path: 'account/profile' },
     { id: 'team', icon: Users, label: 'sidebar.team', path: 'account/team' },
   ] },
 ]

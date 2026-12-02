@@ -59,7 +59,6 @@ export function AppRoutes() {
           <Route path="account/privacy" element={<AccountSettingsPage />} />
           <Route path="account/team" element={<TeamPage />} />
           <Route path="account/policies" element={<RoutePlaceholder />} />
-          <Route path="settings" element={<RoutePlaceholder />} />
           <Route path="support" element={<RoutePlaceholder />} />
           <Route path="*" element={<NotFound />} />
         </Route>

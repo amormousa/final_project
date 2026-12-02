@@ -242,13 +242,6 @@ export default {
       required: 'هذا الحقل مطلوب.',
       invalidEmail: 'أدخل عنوان بريد إلكتروني صالحاً.',
     },
-    placeholders: {
-      farm: 'سيُضاف محتوى تبويب بيانات المزرعة في المرحلة 4.',
-      security: 'سيُضاف محتوى تبويب الأمان في المرحلة 5.',
-      notifications: 'سيُضاف محتوى تبويب الإشعارات في المرحلة 5.',
-      preferences: 'سيُضاف محتوى تبويب التفضيلات في المرحلة 6.',
-      privacy: 'سيُضاف محتوى تبويب الخصوصية في المرحلة 6.',
-    },
   },
   team: {
     title: 'إدارة الفريق',
@@ -406,10 +399,8 @@ export default {
     subscriptions: 'الاشتراكات',
     academy: 'الأكاديمية',
     account: 'الحساب',
-    profile: 'الملف الشخصي للمزرعة',
     team: 'إدارة الفريق',
     policies: 'الوثائق والمطالبات',
-    settings: 'الإعدادات',
   },
   header: {
     openNavigation: 'فتح القائمة',
@@ -537,7 +528,6 @@ export default {
       myAccount: 'حسابي',
       team: 'الفريق',
       policies: 'الوثائق',
-      settings: 'الإعدادات',
       support: 'الدعم',
     },
   },
