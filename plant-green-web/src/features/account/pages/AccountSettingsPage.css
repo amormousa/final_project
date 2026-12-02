@@ -36,6 +36,7 @@
 }
 
 .account-settings-tabs__link {
+  position: relative;
   display: inline-flex;
   flex: 0 0 auto;
   min-block-size: var(--control-height-lg);
@@ -43,10 +44,12 @@
   justify-content: center;
   padding: var(--space-3) var(--space-4);
   border-block-end: 2px solid transparent;
+  border-radius: var(--radius-lg);
   color: var(--text-secondary);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   text-decoration: none;
+  transition: background 0.2s, color 0.25s;
   white-space: nowrap;
 }
 
@@ -56,8 +59,19 @@
 }
 
 .account-settings-tabs__link.is-active {
-  border-block-end-color: var(--brand-primary);
-  color: var(--brand-primary);
+  border-block-end-color: transparent;
+  color: var(--text-primary);
+}
+
+.account-settings-tabs__link.is-active::after {
+  position: absolute;
+  inset-inline: 13px;
+  inset-block-end: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand-accent);
+  box-shadow: 0 0 7px rgb(207 255 116 / 75%);
+  content: '';
 }
 
 .account-settings-tabs__link:focus-visible {
@@ -166,7 +180,7 @@
   inline-size: 100%;
   min-block-size: calc(var(--control-height-lg) * 2);
   padding: var(--space-3);
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--brand-accent);
   border-radius: var(--radius-md);
   background: var(--surface-card);
   color: var(--text-primary);

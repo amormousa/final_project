@@ -65,7 +65,7 @@
   min-width: 0;
   min-height: var(--control-height-md);
   align-items: center;
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--brand-accent);
   border-radius: var(--radius-sm);
   background: var(--surface-card);
   color: var(--text-secondary);

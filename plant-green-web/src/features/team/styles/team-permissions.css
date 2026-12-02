@@ -68,7 +68,7 @@
 
 .team-permission-group__summary-controls input {
   margin: 0;
-  accent-color: var(--brand-primary);
+  accent-color: var(--brand-accent);
 }
 
 .team-permission-group[open] summary {

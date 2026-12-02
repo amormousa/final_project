@@ -47,15 +47,33 @@ textarea {
   font: inherit;
 }
 
-option {
+select {
+  accent-color: var(--brand-accent);
+}
+
+select option {
   background-color: var(--surface-card);
   color: var(--text-primary);
 }
 
-option:checked,
-option:hover {
-  background-color: var(--color-lime);
-  color: var(--color-olive);
+select option:checked,
+select option:hover {
+  background-color: var(--brand-accent);
+  color: var(--brand-accent-text);
+}
+
+input[type='date'] {
+  accent-color: var(--brand-accent);
+  color-scheme: light;
+}
+
+input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+[data-dark='true'] select,
+[data-dark='true'] input[type='date'] {
+  color-scheme: dark;
 }
 
 :focus-visible {
