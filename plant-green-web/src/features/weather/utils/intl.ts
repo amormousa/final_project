@@ -5,11 +5,15 @@ const INTL_LOCALE: Record<AppLocale, string> = {
   en: "en-US",
 };
 
-export function formatTempC(tempC: number, locale: AppLocale): string {
-  const value = new Intl.NumberFormat(INTL_LOCALE[locale], {
+export function formatNumber(value: number, locale: AppLocale): string {
+  return new Intl.NumberFormat(INTL_LOCALE[locale], {
     maximumFractionDigits: 0,
-  }).format(tempC);
-  return `${value}\u00B0C`; // °C — kept out of the raw string so it's never mistaken for a unit the number formatter produced
+  }).format(value);
+}
+
+export function formatTempC(tempC: number, locale: AppLocale): string {
+  const value = formatNumber(tempC, locale);
+  return locale === "ar" ? `${value}\u00B0م` : `${value}\u00B0C`;
 }
 
 export function formatPercent(value: number, locale: AppLocale): string {
@@ -20,10 +24,15 @@ export function formatPercent(value: number, locale: AppLocale): string {
 }
 
 export function formatWindKmh(windKmh: number, locale: AppLocale): string {
-  const value = new Intl.NumberFormat(INTL_LOCALE[locale], {
-    maximumFractionDigits: 0,
-  }).format(windKmh);
+  const value = formatNumber(windKmh, locale);
   return locale === "ar" ? `${value} كم/س` : `${value} km/h`;
+}
+
+export function formatRainMm(rainMm: number, locale: AppLocale): string {
+  const value = new Intl.NumberFormat(INTL_LOCALE[locale], {
+    maximumFractionDigits: 1,
+  }).format(rainMm);
+  return locale === "ar" ? `${value} مم` : `${value} mm`;
 }
 
 export function formatDateTime(iso: string, locale: AppLocale): string {

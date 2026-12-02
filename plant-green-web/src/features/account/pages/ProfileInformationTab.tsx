@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
-import { FileUpload, TextField } from '../../../components/forms'
+import { DatePicker, FileUpload, TextField } from '../../../components/forms'
 import { getProfile, updateProfile } from '../services/account.service'
 import type { ProfileData } from '../types/account.types'
 import { createProfileSchema } from '../utils/account.validation'
@@ -280,13 +280,12 @@ export function ProfileInformationTab() {
             name="dateOfBirth"
             control={control}
             render={({ field }) => (
-              <TextField
+              <DatePicker
                 name={field.name}
-                type="date"
                 value={field.value}
                 onBlur={field.onBlur}
-                onChange={(event) => {
-                  field.onChange(event)
+                onChange={(value) => {
+                  field.onChange(value)
                   setStatus(null)
                 }}
                 label={t('accountSettings.profile.dateOfBirth')}

@@ -91,7 +91,7 @@
   width: 100%;
   min-height: var(--control-height-md);
   padding: 9px 11px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--brand-accent);
   border-radius: var(--radius-sm);
   background: var(--surface-card);
   color: var(--text-primary);
@@ -106,9 +106,10 @@
 .team-field textarea:focus,
 .team-search:focus-within,
 .team-select:focus-within {
-  border-color: var(--focus-ring);
-  outline: var(--focus-ring-width) solid var(--focus-glow);
-  outline-offset: 1px;
+  border-color: var(--brand-accent);
+  outline: 3px solid var(--brand-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 10px rgb(207 255 116 / 55%);
 }
 
 .team-input-with-icon {
@@ -156,9 +157,12 @@
 }
 
 .team-radio-row input,
-.team-farm-options input,
-.team-permission-group input {
+.team-farm-options input {
   accent-color: var(--brand-primary);
+}
+
+.team-permission-group input {
+  accent-color: var(--brand-accent);
 }
 
 .team-farm-options {

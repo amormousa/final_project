@@ -1,6 +1,14 @@
 import { useTranslation } from 'react-i18next'
 import type { WeatherOverview } from '../types/weather.schemas'
-import { formatTempC, formatPercent, formatWindKmh, formatDateTime, type AppLocale } from '../utils/intl'
+import {
+  formatTempC,
+  formatPercent,
+  formatWindKmh,
+  formatRainMm,
+  formatNumber,
+  formatDateTime,
+  type AppLocale,
+} from '../utils/intl'
 
 interface WeatherKpiStripProps {
   overview: WeatherOverview | undefined
@@ -58,18 +66,18 @@ export function WeatherKpiStrip({ overview, isLoading, error, lang }: WeatherKpi
           <p className="weather-kpi__label">{t('weather.kpi.rainProbability')}</p>
           <p className="weather-kpi__value">{formatPercent(current.rainProbability, lang)}</p>
           {current.rainMm > 0 && (
-            <p className="weather-kpi__sub">{current.rainMm} mm</p>
+            <p className="weather-kpi__sub">{formatRainMm(current.rainMm, lang)}</p>
           )}
         </div>
 
         <div className="weather-kpi">
           <p className="weather-kpi__label">{t('weather.kpi.uvIndex')}</p>
-          <p className="weather-kpi__value">{current.uvIndex}</p>
+          <p className="weather-kpi__value">{formatNumber(current.uvIndex, lang)}</p>
         </div>
 
         <div className="weather-kpi">
           <p className="weather-kpi__label">{t('weather.kpi.activeAlerts')}</p>
-          <p className="weather-kpi__value">{overview.activeAlerts}</p>
+          <p className="weather-kpi__value">{formatNumber(overview.activeAlerts, lang)}</p>
           <p className="weather-kpi__sub">
             {formatDateTime(overview.observedAt, lang)}
           </p>

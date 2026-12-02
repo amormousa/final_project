@@ -43,7 +43,7 @@
   min-block-size: var(--control-height-md, 40px);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-default, var(--color-header-border-light));
+  border: 1px solid var(--brand-accent);
   background: var(--surface-card, var(--color-white));
   font-size: 0.8rem;
   font-family: inherit;
@@ -439,7 +439,7 @@
 
 [data-dark='true'] .weather-page__scenario-select {
   background: var(--surface-control, var(--color-header-control-dark));
-  border-color: var(--border-default, var(--color-header-border-dark));
+  border-color: var(--brand-accent);
   color: var(--text-primary, var(--color-header-text-dark));
   color-scheme: dark;
 }

@@ -24,7 +24,7 @@
   min-inline-size: 0;
   min-block-size: var(--control-height-md);
   align-items: center;
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--brand-accent);
   border-radius: var(--radius-md);
   background: var(--surface-control);
   color: var(--text-primary);
@@ -32,9 +32,10 @@
 
 .pg-form-control:focus-within,
 .pg-form-select:focus-visible {
-  border-color: var(--brand-primary);
-  outline: var(--focus-ring-width) solid var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  border-color: var(--brand-accent);
+  outline: 3px solid var(--brand-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 10px rgb(207 255 116 / 55%);
 }
 
 .pg-form-control[data-invalid='true'],
