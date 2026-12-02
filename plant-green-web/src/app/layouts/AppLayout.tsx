@@ -31,7 +31,7 @@ export default function AppLayout() {
               onOpenNavigation={() => setSidebarOpen(true)}
             />
             <main id="main-content" tabIndex={-1} className="layout layout--app">
-              <Outlet />
+              <Outlet context={{ dark, onDarkChange: setDark }} />
             </main>
           </div>
         </FarmProvider>

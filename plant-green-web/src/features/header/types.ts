@@ -2,6 +2,33 @@ export interface Farm {
   id: string
   nameKey: string
   locationKey: string
+  name: string
+  location: string
+  size: number
+  areaUnit: FarmAreaUnit
+  soilType: string
+  mainCrops: string[]
+  description?: string
+  imageUrl?: string
+  documents: FarmDocument[]
+  insuranceSummary?: FarmInsuranceSummary
+}
+
+export type FarmAreaUnit = 'm2' | 'acre'
+export type FarmDocumentType = 'ownership_deed' | 'farm_license' | 'soil_analysis'
+
+export interface FarmDocument {
+  id: string
+  type: FarmDocumentType
+  name: string
+  uploadedAt: string
+  fileUrl: string
+}
+
+export interface FarmInsuranceSummary {
+  policyNumber: string
+  status: 'active' | 'expired'
+  expiresAt: string
 }
 
 export type DeviceStatus = 'online' | 'offline' | 'unknown'
@@ -29,6 +56,8 @@ export interface AppNotification {
 
 export interface UserSummary {
   nameKey: string
+  firstName: string
+  lastName: string
   email: string
   initials: string
 }

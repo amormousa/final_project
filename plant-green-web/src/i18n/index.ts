@@ -16,8 +16,10 @@ void i18n.use(initReactI18next).init({
 })
 
 export function setLanguage(language: Language) {
-  document.documentElement.lang = language
-  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = language
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr'
+  }
   void i18n.changeLanguage(language)
 }
 

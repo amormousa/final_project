@@ -25,6 +25,5 @@ export const BREADCRUMB_ROUTES: BreadcrumbRoute[] = [
   { path: 'account/profile', labelKey: 'header.breadcrumb.myAccount' },
   { path: 'account/team', labelKey: 'header.breadcrumb.team' },
   { path: 'account/policies', labelKey: 'header.breadcrumb.policies' },
-  { path: 'settings', labelKey: 'header.breadcrumb.settings' },
   { path: 'support', labelKey: 'header.breadcrumb.support' },
 ]

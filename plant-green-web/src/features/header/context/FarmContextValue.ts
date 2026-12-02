@@ -8,6 +8,7 @@ export interface FarmContextValue {
   loading: boolean
   error: unknown
   selectFarm: (farmId: string) => void
+  registerFarmSwitchGuard: (guard: () => boolean) => () => void
   retry: () => void
 }
 
