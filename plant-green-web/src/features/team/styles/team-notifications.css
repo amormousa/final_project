@@ -10,11 +10,15 @@
   align-items: center;
   gap: 9px;
   padding: 10px 12px;
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--brand-accent);
   border-radius: var(--radius-md);
   background: var(--surface-card);
   box-shadow: var(--shadow-popover);
   color: var(--text-primary);
+}
+
+.team-notice--success {
+  background: var(--status-success-bg);
 }
 
 .team-notice > svg {
@@ -27,9 +31,23 @@
 
 .team-notice--error {
   border-color: var(--state-error);
+  background: var(--status-danger-bg);
 }
 
 .team-notice > button {
   margin-inline-start: auto;
   flex: 0 0 auto;
+  color: var(--brand-primary);
+}
+
+.team-notice > button:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+.team-notice.team-notice--success > button:hover,
+.team-notice.team-notice--error > button:hover {
+  border-color: var(--brand-accent);
+  background: var(--brand-accent);
+  color: var(--brand-accent-text);
 }

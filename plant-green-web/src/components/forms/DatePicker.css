@@ -50,11 +50,22 @@
   margin-block-end: var(--space-3);
 }
 
-.pg-date-picker__header strong {
+.pg-date-picker__period {
   flex: 1;
+  padding: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font: inherit;
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   text-align: center;
+}
+
+.pg-date-picker__period:hover {
+  background: var(--surface-hover);
 }
 
 .pg-date-picker__nav {
@@ -73,6 +84,36 @@
 .pg-date-picker__nav:hover,
 .pg-date-picker__day:hover {
   background: var(--surface-hover);
+}
+
+.pg-date-picker__years {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+
+.pg-date-picker__year {
+  min-inline-size: 0;
+  min-block-size: 40px;
+  padding: var(--space-1);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-sm);
+}
+
+.pg-date-picker__year:hover {
+  background: var(--surface-hover);
+}
+
+.pg-date-picker__year[data-selected='true'] {
+  border-color: var(--brand-accent);
+  background: var(--brand-accent);
+  color: var(--brand-accent-text);
+  font-weight: var(--weight-bold);
 }
 
 .pg-date-picker__weekdays,
@@ -130,6 +171,8 @@
 }
 
 .pg-date-picker__nav:focus-visible,
+.pg-date-picker__period:focus-visible,
+.pg-date-picker__year:focus-visible,
 .pg-date-picker__day:focus-visible,
 .pg-date-picker__action:focus-visible {
   outline: 2px solid var(--brand-accent);
@@ -162,6 +205,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pg-date-picker__nav,
+  .pg-date-picker__period,
+  .pg-date-picker__year,
   .pg-date-picker__day,
   .pg-date-picker__action {
     transition: none;
