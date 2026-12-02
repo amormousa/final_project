@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { CirclePlay, Play } from 'lucide-react'
-import { useTranslation } from 'react-i18next'
+import { CirclePlay, Clock3, Play } from 'lucide-react'
 import type { Video } from '../academy.service'
 import './VideoCard.css'
 
@@ -11,51 +10,69 @@ interface VideoCardProps {
 }
 
 export function VideoCard({ video, animationDelay = 0, onWatch }: VideoCardProps) {
-  const { i18n } = useTranslation()
-  const isRtl = i18n.resolvedLanguage?.startsWith('ar') ?? i18n.language.startsWith('ar')
   const [imageFailed, setImageFailed] = useState(false)
   const isPlaceholderThumbnail = video.thumbnail.includes('placehold.co')
+  const isComingSoon = /real video coming soon/i.test(video.description) || !video.video_url.trim()
 
-  return (
-    <article className="academy-video-card" style={{ animationDelay: `${animationDelay}ms` }}>
-      <button
-        className="academy-video-card__thumbnail-wrap"
-        type="button"
-        aria-label={isRtl ? `تشغيل الفيديو: ${video.title}` : `Play video: ${video.title}`}
-        onClick={(event) => onWatch(video, event.currentTarget)}
-      >
-        {isPlaceholderThumbnail && <span className="academy-video-card__placeholder" aria-hidden="true">400 × 225</span>}
-        {!imageFailed ? (
-          <img
-            className="academy-video-card__thumbnail"
-            src={video.thumbnail}
-            alt=""
-            loading="lazy"
-            onError={() => setImageFailed(true)}
-          />
+  const content = (
+    <>
+      {!isComingSoon && !isPlaceholderThumbnail && !imageFailed ? (
+        <img
+          className="academy-video-card__thumbnail"
+          src={video.thumbnail}
+          alt=""
+          loading="lazy"
+          onError={() => setImageFailed(true)}
+        />
+      ) : (
+        <span className="academy-video-card__fallback" aria-hidden="true" />
+      )}
+      <span className="academy-video-card__scrim" aria-hidden="true" />
+      <span className="academy-video-card__play-button" aria-hidden="true">
+        {isComingSoon ? (
+          <Clock3 className="academy-video-card__clock-icon" size={22} />
         ) : (
-          <div className="academy-video-card__fallback" aria-hidden="true"><Play size={34} fill="currentColor" /></div>
+          <Play className="academy-video-card__play-icon" size={22} fill="currentColor" />
         )}
-        <span className="academy-video-card__play-overlay" aria-hidden="true">
-          <span className="academy-video-card__play-button"><Play size={25} fill="currentColor" /></span>
+      </span>
+      <span className="academy-video-card__badge">
+        {isComingSoon ? 'قريبًا' : video.level}
+      </span>
+      {!isComingSoon && (
+        <span className="academy-video-card__info">
+          <span className="academy-video-card__title" role="heading" aria-level={2}>{video.title}</span>
+          <span className="academy-video-card__meta">
+            <CirclePlay size={14} aria-hidden="true" />
+            <span>YouTube</span>
+          </span>
         </span>
-        <span className="academy-video-card__source"><CirclePlay size={16} aria-hidden="true" /> YouTube</span>
-      </button>
-      <div className="academy-video-card__body">
-        <h2>{video.title}</h2>
-        <p className="academy-video-card__description">{video.description}</p>
-        <div className="academy-video-card__meta">
-          <span className="academy-video-card__level">{video.level}</span>
-        </div>
-        <button
-          className="academy-video-card__watch"
-          type="button"
-          onClick={(event) => onWatch(video, event.currentTarget)}
-        >
-          <span>{isRtl ? 'شاهد الآن' : 'Watch Now'}</span>
-          <Play size={16} aria-hidden="true" />
-        </button>
-      </div>
+      )}
+      {isComingSoon && (
+        <span className="academy-video-card__info">
+          <span className="academy-video-card__title" role="heading" aria-level={2}>{video.title}</span>
+          <span className="academy-video-card__meta">فيديو قيد التجهيز</span>
+        </span>
+      )}
+    </>
+  )
+
+  return isComingSoon ? (
+    <article
+      className="academy-video-card academy-video-card--coming-soon"
+      style={{ animationDelay: `${animationDelay}ms` }}
+      aria-label={`تشغيل الفيديو: ${video.title}`}
+    >
+      {content}
     </article>
+  ) : (
+    <button
+      className="academy-video-card"
+      type="button"
+      style={{ animationDelay: `${animationDelay}ms` }}
+      aria-label={`تشغيل الفيديو: ${video.title}`}
+      onClick={(event) => onWatch(video, event.currentTarget)}
+    >
+      {content}
+    </button>
   )
 }

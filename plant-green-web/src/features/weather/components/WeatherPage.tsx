@@ -14,7 +14,7 @@ export default function WeatherPage() {
   const { t, i18n } = useTranslation()
   const { selectedFarm } = useFarmContext()
   const farmId = selectedFarm?.id
-  const lang = (i18n.resolvedLanguage ?? 'en') as 'ar' | 'en'
+  const lang: 'ar' | 'en' = i18n.resolvedLanguage?.startsWith('ar') ? 'ar' : 'en'
 
   const data = useWeatherData(farmId, lang)
 
